@@ -1,0 +1,12 @@
+{
+  // Static site only: no Worker script ("main") and no backend. Cloudflare serves ./public as-is.
+  "name": "relay-public-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // /demo serves demo.html, /privacy serves privacy.html (no SPA fallback).
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get public/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

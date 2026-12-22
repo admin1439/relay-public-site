@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay — agentic AI that understands, plans and orchestrates the work</title>
+  <meta name="description" content="Relay is a local-first agentic AI platform. It understands a request, plans it with the right capabilities, orchestrates agents and queues, verifies the result, and asks for your approval before anything consequential.">
+  <meta name="theme-color" content="#060a12">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Relay">
+  <meta property="og:title" content="Relay — agentic AI that understands, plans and orchestrates the work">
+  <meta property="og:description" content="Local-first agentic AI: reasoning on local models, capability-based planning, durable orchestration, WhatsApp, approvals and end-to-end traceability.">
+  <link rel="canonical" href="https://relay.example.com/">
+  <meta property="og:url" content="https://relay.example.com/">
+  <meta property="og:image" content="https://relay.example.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Relay — it understands, it plans, it orchestrates the work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Relay — agentic AI that understands, plans and orchestrates the work">
+  <meta name="twitter:description" content="Local-first agentic AI: reasoning on local models, capability-based planning, durable orchestration, WhatsApp, approvals and end-to-end traceability.">
+  <meta name="twitter:image" content="https://relay.example.com/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Relay","applicationCategory":"BusinessApplication","operatingSystem":"Windows","description":"Local-first agentic AI platform: reasoning on local models, capability-based planning, durable orchestration, WhatsApp integration, approvals and traceability."}</script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="./" aria-label="Relay home">Relay</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#why">Why Relay</a>
+        <a href="#reasoning">Reasoning</a>
+        <a href="#whatsapp">WhatsApp</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#local">Local-first</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" href="#" data-app-login>Log in</a>
+        <a class="btn btn--solid" href="demo">Request a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: a request moving through the platform -->
+    <section class="hero lit">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Agentic AI platform · local-first</p>
+          <h1 class="display">It understands. It plans. <span class="grad">It orchestrates the work.</span></h1>
+          <p class="lede">Relay turns one sentence into a verified result. It works out what you meant, chooses the right capabilities, runs them across agents and durable queues, and stops for your approval before anything leaves your hands.</p>
+          <div class="hero__actions">
+            <a class="btn btn--solid btn--lg" href="demo">Request a demo</a>
+            <a class="btn btn--glass btn--lg" href="#architecture">See the architecture</a>
+          </div>
+          <p class="hero__proof"><span>Local AI models</span><span>30 capabilities</span><span>Approval before sending</span><span>Every step traced</span></p>
+        </div>
+
+        <div class="hero__viz">
+          <div class="field" data-field>
+            <div class="field__stage" data-field-stage>
+              <div class="field__layer field__grid" aria-hidden="true"></div>
+              <div class="field__layer field__links"><svg viewBox="0 0 640 560" aria-hidden="true" data-field-links></svg></div>
+              <div class="field__layer field__nodes"><svg viewBox="0 0 640 560" role="img" aria-labelledby="field-title" data-field-nodes><title id="field-title">A request moves through seven stages: request, understanding, planning, orchestration, execution, verification and result.</title></svg></div>
+              <p class="field__ask"><small>Owner Chat</small>Remind me to call Ravi at 5, and tell him the invoice went out.</p>
+              <div class="field__card" data-field-card aria-live="polite">
+                <div class="k">07 · Result<em>one trace ID</em></div>
+                <p class="field__title">Done, and traceable</p>
+                <p>“Reminder set for 5:00 PM. Message sent to Ravi after your approval.” Every step carries one correlation ID.</p>
+              </div>
+            </div>
+          </div>
+          <div class="stepper" data-field-steps aria-label="Stages of a request"></div>
+          <p class="viz-note">Interactive illustration. Approve and Deny here only play this example; the page is not connected to any Relay system.</p>
+          <ol class="sr-only">
+            <li>Request: the sentence arrives from Owner Chat, your WhatsApp “Message yourself” chat, or a scoped external agent.</li>
+            <li>Understanding: Relay finds two actions, matches “Ravi” to one contact and reads “at 5” as 17:00 today.</li>
+            <li>Planning: from 30 registered capabilities, only the ones this request needs are offered to the local model.</li>
+            <li>Orchestration: the request becomes a job on the work engine’s AI queue, picked up by a worker pool.</li>
+            <li>Execution: the reminder is created and the message is drafted; the message waits for your approval.</li>
+            <li>Verification: the reply is built only from actions Relay recorded; after approval the message is sent.</li>
+            <li>Result: Relay reports what was done, with one correlation ID across every step.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why: three ways to handle a request -->
+    <section id="why" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">Why Relay</p><h2 class="h2">Not a chatbot. Not a workflow builder.</h2></div>
+          <p class="lede">Chatbots answer and forget. Automation repeats the steps you wired up in advance. Relay reasons about each request, acts through permitted tools, and checks its own work.</p>
+        </div>
+        <div class="ways reveal">
+          <article class="way">
+            <p class="way__k">Chatbot</p>
+            <h3>Answers, then stops</h3>
+            <p>Understands language, but the work is still yours to do. Nothing is changed, checked or remembered as a task.</p>
+            <div class="way__path" aria-hidden="true"><svg viewBox="0 0 300 34"><circle cx="14" cy="14" r="7"/><line x1="21" y1="14" x2="66" y2="14"/><circle cx="73" cy="14" r="7"/><text x="4" y="32">ask</text><text x="60" y="32">reply</text></svg></div>
+          </article>
+          <article class="way">
+            <p class="way__k">Workflow automation</p>
+            <h3>Repeats fixed steps</h3>
+            <p>Acts on your systems, but only along paths you designed. A new kind of request means building a new flow.</p>
+            <div class="way__path" aria-hidden="true"><svg viewBox="0 0 300 34"><circle cx="14" cy="14" r="7"/><line x1="21" y1="14" x2="66" y2="14"/><circle cx="73" cy="14" r="7"/><line x1="80" y1="14" x2="125" y2="14"/><circle cx="132" cy="14" r="7"/><line x1="139" y1="14" x2="184" y2="14"/><circle cx="191" cy="14" r="7"/><text x="4" y="32">trigger</text><text x="118" y="32">fixed</text><text x="180" y="32">done</text></svg></div>
+          </article>
+          <article class="way way--relay">
+            <p class="way__k">Relay</p>
+            <h3>Reasons, acts, verifies</h3>
+            <p>Plans each request from plain language, runs it in the background, pauses at consequential steps and reports only what really happened.</p>
+            <div class="way__path" aria-hidden="true"><svg viewBox="0 0 300 34"><circle cx="14" cy="14" r="7"/><line x1="21" y1="14" x2="52" y2="14"/><circle cx="59" cy="14" r="7"/><line x1="66" y1="14" x2="97" y2="14"/><circle cx="104" cy="14" r="7"/><line x1="111" y1="14" x2="142" y2="14"/><circle cx="149" cy="14" r="7"/><line x1="156" y1="14" x2="187" y2="14"/><circle class="gate" cx="194" cy="14" r="7"/><line x1="201" y1="14" x2="232" y2="14"/><circle cx="239" cy="14" r="7"/><line x1="246" y1="14" x2="277" y2="14"/><circle cx="284" cy="14" r="7"/><text x="4" y="32">ask</text><text x="48" y="32">plan</text><text x="138" y="32">run</text><text x="178" y="32">approve</text><text x="268" y="32">verify</text></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasoning: capability selection -->
+    <section id="reasoning" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">Reasoning and planning</p><h2 class="h2">The right tools for each request. Nothing more.</h2></div>
+          <p class="lede">Relay keeps a registry of 30 capabilities. For every request it decides what is needed and offers only those to the local model, so the plan stays focused and anything that reaches another person is held for approval.</p>
+        </div>
+        <div class="reason reveal">
+          <div class="asks" role="group" aria-label="Example requests" data-asks>
+            <button class="ask" type="button" aria-pressed="true" data-ask="0"><b>“Pending tasks?”</b><span>A status question</span></button>
+            <button class="ask" type="button" aria-pressed="false" data-ask="1"><b>“Who is waiting for my reply? Draft one for Ravi.”</b><span>Reading, drafting, sending</span></button>
+            <button class="ask" type="button" aria-pressed="false" data-ask="2"><b>“Summarise today's agent reports and create follow-ups.”</b><span>Multi-step work</span></button>
+          </div>
+          <div class="panel registry">
+            <div class="registry__head"><span>Capability registry</span><b data-reg-count>0 of 30 selected</b></div>
+            <ul class="caps" data-caps>
+              <li>task_list</li><li>task_create</li><li>task_update</li><li>reminder_create</li><li>followup_tasks_create</li>
+              <li>contact_search</li><li>contact_add_note</li><li>conversation_search</li><li>conversation_read</li><li>inbox_overview</li>
+              <li>draft_reply</li><li>send_draft</li><li>send_whatsapp_message</li><li>whatsapp_handle</li><li>selfchat_status</li>
+              <li>memory_search</li><li>memory_save</li><li>kb_search</li><li>web_fetch</li><li>capability_search</li>
+              <li>agent_list</li><li>agent_delegate</li><li>agent_reports</li><li>report_save</li><li>daily_report</li>
+              <li>activity_recent</li><li>run_status</li><li>work_queue</li><li>work_requeue</li><li>system_status</li>
+            </ul>
+            <div class="reason__out" aria-live="polite">
+              <div><b>How it is handled</b><span data-reg-how>Answered by the intent router straight from your records: no capability and no AI model needed.</span></div>
+              <div><b>Approval</b><span data-reg-gate>None needed: it only reads.</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note">The capability names are Relay's own. Which ones a request uses is decided per request; the selections shown are illustrative.</p>
+      </div>
+    </section>
+
+    <!-- WhatsApp and approvals -->
+    <section id="whatsapp" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">WhatsApp and approvals</p><h2 class="h2">Your own number, with an agent beside it.</h2></div>
+          <p class="lede">Relay links to your WhatsApp as a device. Talk to it in your own “Message yourself” chat; it works with your chats and groups and asks before anything goes to another person.</p>
+        </div>
+        <div class="wa">
+          <figure class="phone reveal" data-phone>
+            <div class="phone__screen">
+              <div class="phone__bar"><i aria-hidden="true"></i><span>Message yourself<small>your own chat</small></span></div>
+              <div class="phone__body">
+                <p class="bubble bubble--me">Who is waiting for my reply?</p>
+                <p class="bubble"><b>Relay</b>3 chats are waiting: Ravi (invoice), Anita (Friday's meeting) and the Site Team group. Want drafts?</p>
+                <p class="bubble bubble--me">Draft one for Ravi</p>
+                <p class="bubble bubble--gate"><b>Approval needed</b>Send “Hi Ravi, the invoice went out this morning. Let me know if anything is missing.” to Ravi?<br>Reply APPROVE 7QX2 or DENY 7QX2.</p>
+                <p class="bubble bubble--me">APPROVE 7QX2</p>
+                <p class="bubble"><b>Relay</b>Sent to Ravi.</p>
+              </div>
+            </div>
+            <figcaption>Illustrative conversation with made-up names</figcaption>
+          </figure>
+          <div class="reveal">
+            <div class="policy" role="list" aria-label="Approval policy">
+              <div class="policy__row" role="listitem"><b>Read only</b><span>Reading conversations, documents and records</span><i class="pill pill--run">runs</i></div>
+              <div class="policy__row" role="listitem"><b>Internal</b><span>Tasks, reminders, notes, memory, reports</span><i class="pill pill--run">runs</i></div>
+              <div class="policy__row" role="listitem"><b>Message yourself</b><span>Replies in your own chat</span><i class="pill pill--run">runs</i></div>
+              <div class="policy__row" role="listitem"><b>External communication</b><span>A WhatsApp message to another person</span><i class="pill pill--wait">needs approval</i></div>
+              <div class="policy__row" role="listitem"><b>Sensitive</b><span>Money or private information leaving Relay</span><i class="pill pill--wait">needs approval</i></div>
+              <div class="policy__row" role="listitem"><b>Destructive</b><span>Permanently deleting data</span><i class="pill pill--wait">needs approval</i></div>
+            </div>
+            <ul class="wa__facts">
+              <li>Finds the conversations waiting for you</li>
+              <li>Reads and summarises a chat or group on request</li>
+              <li>Approve in the dashboard or with a code in WhatsApp</li>
+              <li>No bulk or unsolicited messaging, ever</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">Architecture</p><h2 class="h2">Every part of Relay, and how they talk.</h2></div>
+          <p class="lede">Select a component to see what it does and what it connects to, or trace a request end to end. These are the components in Relay today, all running on one machine. The trace is an animation, not live data.</p>
+        </div>
+        <div class="arch reveal">
+          <div class="panel graph"><div class="graph__scroll" tabindex="0" role="region" aria-label="Architecture graph (scrolls sideways on small screens)"><svg viewBox="0 0 860 600" data-graph role="group" aria-label="Relay components"></svg></div></div>
+          <aside class="panel info" data-graph-info aria-live="polite">
+            <p class="eyebrow">Overview</p>
+            <h3>15 components, 5 groups</h3>
+            <p>Channels bring requests in. Intelligence understands and plans. Control holds the rules. Execution runs the work durably. The foundation keeps state, memory and the audit trail.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-first -->
+    <section id="local" class="sec">
+      <div class="wrap local">
+        <div class="boundary reveal" aria-hidden="true">
+          <svg viewBox="0 0 560 470">
+            <rect class="ring" x="20" y="40" width="400" height="400" rx="34"/>
+            <text class="ringlabel" x="44" y="72">YOUR MACHINE</text>
+            <path class="wire" d="M120 140 L220 230 L320 140 M120 330 L220 230 L320 330 M220 120 L220 340"/>
+            <rect class="chipr" x="160" y="200" width="120" height="58" rx="12"/><text class="chipt" x="220" y="234" text-anchor="middle">Relay</text>
+            <rect class="chipr" x="56" y="116" width="128" height="46" rx="10"/><text class="chipt" x="120" y="144" text-anchor="middle">Local models</text>
+            <rect class="chipr" x="256" y="116" width="128" height="46" rx="10"/><text class="chipt" x="320" y="144" text-anchor="middle">PostgreSQL</text>
+            <rect class="chipr" x="56" y="306" width="128" height="46" rx="10"/><text class="chipt" x="120" y="334" text-anchor="middle">Redis queues</text>
+            <rect class="chipr" x="256" y="306" width="128" height="46" rx="10"/><text class="chipt" x="320" y="334" text-anchor="middle">WhatsApp device</text>
+            <rect class="chipr" x="156" y="372" width="128" height="40" rx="10"/><text class="chipt" x="220" y="397" text-anchor="middle">Vault · audit</text>
+            <rect class="out" x="438" y="200" width="116" height="58" rx="12"/><text class="outt" x="496" y="224" text-anchor="middle">External</text><text class="outt" x="496" y="242" text-anchor="middle">AI service</text>
+            <path class="x" d="M424 220 l16 16 M440 220 l-16 16"/>
+            <circle class="orbit" r="4" cx="220" cy="120" data-orbit/>
+          </svg>
+        </div>
+        <div>
+          <div class="reveal"><p class="eyebrow">Local-first and secure</p><h2 class="h2">Your data stays yours. So do the decisions.</h2></div>
+          <dl class="defs reveal">
+            <div><dt>Runs on your machine</dt><dd>Database, queues, workers and models on infrastructure you control. No cloud account required.</dd></div>
+            <div><dt>Private reasoning</dt><dd>Language models are self-hosted, through Ollama by default. Relay needs no external AI service.</dd></div>
+            <div><dt>Scoped agent access</dt><dd>External agents get their own credentials and only the scopes you grant. Owner operations stay with you.</dd></div>
+            <div><dt>Protected secrets</dt><dd>An AES-256-GCM credential vault, httpOnly sessions and role-based permissions.</dd></div>
+            <div><dt>Durable by design</dt><dd>Work survives restarts and is retried safely; nothing is silently dropped.</dd></div>
+            <div><dt>Traceable</dt><dd>Actions, approvals and AI decisions are recorded under one correlation ID per request.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section id="use-cases" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">Use cases</p><h2 class="h2">Where Relay earns its keep.</h2></div>
+        </div>
+        <div class="cases">
+          <article class="case reveal"><h3>Founders and busy professionals</h3><p>Stay on top of WhatsApp without living in it: who is waiting, drafts to approve, reminders and follow-ups from a sentence, and a daily report.</p><ul><li>inbox_overview</li><li>draft_reply</li><li>reminder_create</li><li>daily_report</li></ul></article>
+          <article class="case reveal"><h3>Small business operations</h3><p>Answer consistently from your own documents, keep contacts and notes in one place, and send replies only after you approve them.</p><ul><li>kb_search</li><li>contact_add_note</li><li>send_draft</li></ul></article>
+          <article class="case reveal"><h3>Teams running agents</h3><p>Connect external agents through a scoped API, delegate work, consolidate their reports, and trace every result to its request.</p><ul><li>agent_delegate</li><li>agent_reports</li><li>report_save</li><li>run_status</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="sec">
+      <div class="wrap faqwrap">
+        <div class="reveal"><p class="eyebrow">Questions</p><h2 class="h2">Good to know.</h2></div>
+        <div class="faq">
+          <details class="reveal"><summary>Does Relay send messages on its own?</summary><p>No. Messages to other people wait for your approval, and Relay never sends bulk or unsolicited messages. Deny a request and nothing is sent.</p></details>
+          <details class="reveal"><summary>Where does my data live?</summary><p>On the machine you run Relay on: its database, queues, documents and memory, with language models served locally.</p></details>
+          <details class="reveal"><summary>Which AI models does it use?</summary><p>Local models served through Ollama. Relay works without an external AI service.</p></details>
+          <details class="reveal"><summary>What happens when something fails?</summary><p>Relay says so plainly: what was done, what was not, and why. Background work is retried where it is safe to do so.</p></details>
+          <details class="reveal"><summary>Does requesting a demo give me access?</summary><p>No. A demo request only asks us to contact you. It does not create an account or give access to any Relay system.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+      <div class="wrap">
+        <div class="panel closing__inner lit reveal">
+          <p class="eyebrow">Request a demo</p>
+          <h2 class="h2">See Relay reason through your kind of work.</h2>
+          <p>A guided walkthrough of conversation, planning, background execution, approvals and traceability, focused on the workflow you describe.</p>
+          <div class="hero__actions"><a class="btn btn--solid btn--lg" href="demo">Request a demo</a><a class="btn btn--glass btn--lg" href="#" data-app-login>Log in to Relay</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="wordmark wordmark--sm" href="./">Relay</a>
+      <span class="muted">Local-first agentic AI</span>
+      <nav aria-label="Footer"><a href="#architecture">Architecture</a><a href="#local">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
