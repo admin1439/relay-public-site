@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://relay.example.com/</loc></url>
-  <url><loc>https://relay.example.com/demo</loc></url>
-  <url><loc>https://relay.example.com/privacy</loc></url>
+  <url><loc>https://relay.gsrtechno.in/</loc></url>
+  <url><loc>https://relay.gsrtechno.in/technology</loc></url>
+  <url><loc>https://relay.gsrtechno.in/capabilities</loc></url>
+  <url><loc>https://relay.gsrtechno.in/demo</loc></url>
+  <url><loc>https://relay.gsrtechno.in/privacy</loc></url>
 </urlset>

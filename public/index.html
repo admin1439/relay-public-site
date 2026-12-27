@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay — agentic AI that understands, plans and orchestrates the work</title>
   <meta name="description" content="Relay is a local-first agentic AI platform. It understands a request, plans it with the right capabilities, orchestrates agents and queues, verifies the result, and asks for your approval before anything consequential.">
-  <meta name="theme-color" content="#08090a">
+  <meta name="theme-color" content="#0f1a14">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Relay">
   <meta property="og:title" content="Relay — agentic AI that understands, plans and orchestrates the work">
   <meta property="og:description" content="Local-first agentic AI: reasoning on local models, capability-based planning, durable orchestration, WhatsApp, approvals and end-to-end traceability.">
-  <link rel="canonical" href="https://relay.example.com/">
-  <meta property="og:url" content="https://relay.example.com/">
-  <meta property="og:image" content="https://relay.example.com/assets/og-image.png">
+  <link rel="canonical" href="https://relay.gsrtechno.in/">
+  <meta property="og:url" content="https://relay.gsrtechno.in/">
+  <meta property="og:image" content="https://relay.gsrtechno.in/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Relay — it understands, it plans, it orchestrates the work">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Relay — agentic AI that understands, plans and orchestrates the work">
   <meta name="twitter:description" content="Local-first agentic AI: reasoning on local models, capability-based planning, durable orchestration, WhatsApp, approvals and end-to-end traceability.">
-  <meta name="twitter:image" content="https://relay.example.com/assets/og-image.png">
+  <meta name="twitter:image" content="https://relay.gsrtechno.in/assets/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Relay","applicationCategory":"BusinessApplication","operatingSystem":"Windows","description":"Local-first agentic AI platform: reasoning on local models, capability-based planning, durable orchestration, WhatsApp integration, approvals and traceability."}</script>
@@ -35,11 +35,12 @@
     <div class="wrap nav__inner">
       <a class="wordmark" href="./" aria-label="Relay home">Relay</a>
       <nav class="nav__links" aria-label="Sections">
-        <a href="#why">Why Relay</a>
-        <a href="#reasoning">Reasoning</a>
+        <a href="#problem">Why Relay</a>
+        <a href="#reasoning">How it works</a>
         <a href="#whatsapp">WhatsApp</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#local">Local-first</a>
+        <a href="technology">Technology</a>
+        <a href="capabilities">Capabilities</a>
+        <a href="technology#security">Security</a>
       </nav>
       <div class="nav__actions">
         <a class="btn btn--ghost" href="#" data-app-login>Log in</a>
@@ -60,7 +61,7 @@
             <a class="btn btn--solid btn--lg" href="demo">Request a demo</a>
             <a class="btn btn--glass btn--lg" href="#architecture">See the architecture</a>
           </div>
-          <p class="hero__proof"><span>Local AI models</span><span>30 capabilities</span><span>Approval before sending</span><span>Every step traced</span></p>
+          <p class="hero__proof"><span>Local models through Ollama</span><span>30 owner capabilities</span><span>Approval before anything is sent</span><span>Every step traced</span></p>
         </div>
 
         <div class="hero__viz">
@@ -88,6 +89,36 @@
             <li>Verification: the reply is built only from actions Relay recorded; after approval the message is sent.</li>
             <li>Result: Relay reports what was done, with one correlation ID across every step.</li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem and vision -->
+    <section id="problem" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">The problem</p><h2 class="h2">Work arrives on WhatsApp. Then it gets lost there.</h2></div>
+          <p class="lede">For many owners and small teams, WhatsApp is the real inbox: customer questions, promises, invoices, follow-ups and reminders, all mixed into dozens of chats and groups. Keeping track means scrolling. Cloud assistants that could help usually want your conversations on someone else's servers.</p>
+        </div>
+        <div class="split reveal">
+          <div>
+            <p class="eyebrow">Purpose and vision</p>
+            <h3 class="subhead">A personal AI employee that lives on your own computer.</h3>
+            <p class="lede">Relay works through your own WhatsApp number and your own machine. It does the internal work by itself (tasks, reminders, notes, summaries, reports), asks before it does anything that reaches another person, and shows you exactly what it did and why.</p>
+          </div>
+          <ul class="checks">
+            <li><b>Understands plain language.</b> “Remind me to call Asha at 5” or “who is waiting for my reply?” works as written.</li>
+            <li><b>Acts, not only answers.</b> It creates tasks and reminders, drafts replies, saves notes and runs work in the background.</li>
+            <li><b>Stays on your machine.</b> Database, queues and language models run locally. No cloud AI account is needed.</li>
+            <li><b>Keeps you in charge.</b> Messages to other people, sensitive and destructive actions wait for your approval.</li>
+            <li><b>Is honest about results.</b> Replies are built from what Relay actually recorded, and failures are reported as failures.</li>
+          </ul>
+        </div>
+        <div class="stat-row reveal">
+          <div class="stat"><b>30</b><span>owner capabilities in one registry</span></div>
+          <div class="stat"><b>6</b><span>approval categories, from read-only to destructive</span></div>
+          <div class="stat"><b>1</b><span>machine: your own PC runs all of it</span></div>
+          <div class="stat"><b>0</b><span>cloud AI services required</span></div>
         </div>
       </div>
     </section>
@@ -215,6 +246,26 @@
       </div>
     </section>
 
+    <!-- Status: what works today -->
+    <section id="status" class="sec">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <div><p class="eyebrow">Built today, and what is next</p><h2 class="h2">Clear about what works.</h2></div>
+          <p class="lede">Relay is in active development. Every capability on this site carries one of three labels, so you know what you would get today.</p>
+        </div>
+        <div class="legend reveal"><span><i class="status status--live">Implemented</i> in use and tested</span><span><i class="status status--exp">Experimental</i> built, not yet in everyday use</span><span><i class="status status--plan">Planned</i> designed, not built</span></div>
+        <div class="cards reveal">
+          <article class="card"><div class="card__top"><h3>Owner Mode</h3><i class="status status--live">Implemented</i></div><p>You talk to Relay in Owner Chat or your “Message yourself” chat. It plans, uses its 30 capabilities and asks before acting outside.</p></article>
+          <article class="card"><div class="card__top"><h3>WhatsApp linked device</h3><i class="status status--live">Implemented</i></div><p>Your own number, linked like WhatsApp Web. Chats and groups are synced and checked against the phone.</p></article>
+          <article class="card"><div class="card__top"><h3>Tasks, reminders, reports</h3><i class="status status--live">Implemented</i></div><p>Tasks and follow-ups from a sentence, reminders delivered to your own chat, a daily report at a time you choose.</p></article>
+          <article class="card"><div class="card__top"><h3>Knowledge retrieval (RAG)</h3><i class="status status--live">Implemented</i></div><p>Search across your PDF, Word, CSV and text documents by meaning and by keyword, combined.</p></article>
+          <article class="card"><div class="card__top"><h3>Contact Mode agents</h3><i class="status status--exp">Experimental</i></div><p>Agents that answer contacts with their own tools, memory and handoff rules. Built and tested, not yet switched on for real contacts.</p></article>
+          <article class="card"><div class="card__top"><h3>Document vault and OCR</h3><i class="status status--plan">Planned</i></div><p>Scanned documents, images and a full document vault are designed, not built. Today only text-based files are read.</p></article>
+        </div>
+        <div class="hero__actions reveal"><a class="btn btn--solid" href="capabilities">See every capability and its status</a><a class="btn btn--glass" href="technology">Read how it is built</a></div>
+      </div>
+    </section>
+
     <!-- Local-first -->
     <section id="local" class="sec">
       <div class="wrap local">
@@ -238,7 +289,7 @@
           <div class="reveal"><p class="eyebrow">Local-first and secure</p><h2 class="h2">Your data stays yours. So do the decisions.</h2></div>
           <dl class="defs reveal">
             <div><dt>Runs on your machine</dt><dd>Database, queues, workers and models on infrastructure you control. No cloud account required.</dd></div>
-            <div><dt>Private reasoning</dt><dd>Language models are self-hosted, through Ollama by default. Relay needs no external AI service.</dd></div>
+            <div><dt>Private reasoning</dt><dd>Language models run locally through Ollama: a small instruction model for reasoning and a separate model for search embeddings. Relay needs no external AI service.</dd></div>
             <div><dt>Scoped agent access</dt><dd>External agents get their own credentials and only the scopes you grant. Owner operations stay with you.</dd></div>
             <div><dt>Protected secrets</dt><dd>An AES-256-GCM credential vault, httpOnly sessions and role-based permissions.</dd></div>
             <div><dt>Durable by design</dt><dd>Work survives restarts and is retried safely; nothing is silently dropped.</dd></div>
@@ -269,7 +320,9 @@
         <div class="faq">
           <details class="reveal"><summary>Does Relay send messages on its own?</summary><p>No. Messages to other people wait for your approval, and Relay never sends bulk or unsolicited messages. Deny a request and nothing is sent.</p></details>
           <details class="reveal"><summary>Where does my data live?</summary><p>On the machine you run Relay on: its database, queues, documents and memory, with language models served locally.</p></details>
-          <details class="reveal"><summary>Which AI models does it use?</summary><p>Local models served through Ollama. Relay works without an external AI service.</p></details>
+          <details class="reveal"><summary>Which AI models does it use?</summary><p>Local models served through Ollama: Qwen 2.5 3B Instruct for understanding and planning, and nomic-embed-text for document and memory search. Simple requests (greetings, status questions, reports, most reminders) are answered without a model at all, because on an ordinary PC a model call can take tens of seconds.</p></details>
+          <details class="reveal"><summary>Is everything on this site available today?</summary><p>No, and we label it. Owner Mode, WhatsApp sync, tasks, reminders, knowledge search, approvals and the audit trail are implemented. Contact Mode agents and workflows are experimental. OCR, a document vault and a learning engine are planned. The <a class="link" href="capabilities">capabilities page</a> lists each one.</p></details>
+          <details class="reveal"><summary>Does it use the WhatsApp Business API?</summary><p>No. Relay links to your own WhatsApp account as a device, the same way WhatsApp Web does, so it works with your existing number, chats and groups.</p></details>
           <details class="reveal"><summary>What happens when something fails?</summary><p>Relay says so plainly: what was done, what was not, and why. Background work is retried where it is safe to do so.</p></details>
           <details class="reveal"><summary>Does requesting a demo give me access?</summary><p>No. A demo request only asks us to contact you. It does not create an account or give access to any Relay system.</p></details>
         </div>
@@ -293,7 +346,7 @@
     <div class="wrap footer__inner">
       <a class="wordmark wordmark--sm" href="./">Relay</a>
       <span class="muted">Local-first agentic AI</span>
-      <nav aria-label="Footer"><a href="#architecture">Architecture</a><a href="#local">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+      <nav aria-label="Footer"><a href="technology">Technology</a><a href="capabilities">Capabilities</a><a href="technology#security">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
     </div>
   </footer>
 </body>

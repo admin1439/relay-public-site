@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://relay.example.com/sitemap.xml
+Sitemap: https://relay.gsrtechno.in/sitemap.xml

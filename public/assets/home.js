@@ -44,8 +44,8 @@
 
     var defs = svgEl('defs', {}, linksSvg);
     var grad = svgEl('linearGradient', { id: 'relay-grad', x1: '0', x2: '1' }, defs);
-    svgEl('stop', { offset: '0', 'stop-color': '#8c9cff' }, grad);
-    svgEl('stop', { offset: '1', 'stop-color': '#58a6ff' }, grad);
+    svgEl('stop', { offset: '0', 'stop-color': '#c6f432' }, grad);
+    svgEl('stop', { offset: '1', 'stop-color': '#c6f432' }, grad);
 
     var paths = [];
     for (var i = 0; i < STAGES.length - 1; i++) {

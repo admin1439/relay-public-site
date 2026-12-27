@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay capabilities — what works today and what is planned</title>
+  <meta name="description" content="Every Relay capability with its status: implemented, experimental or planned. Owner Mode, WhatsApp, tasks and reminders, knowledge retrieval, agents, audit and security, with real examples.">
+  <meta name="theme-color" content="#0f1a14">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Relay">
+  <meta property="og:title" content="Relay capabilities: what works today">
+  <meta property="og:description" content="Implemented, experimental and planned: an honest list of what Relay does.">
+  <link rel="canonical" href="https://relay.gsrtechno.in/capabilities">
+  <meta property="og:url" content="https://relay.gsrtechno.in/capabilities">
+  <meta property="og:image" content="https://relay.gsrtechno.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://relay.gsrtechno.in/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--rule" data-nav>
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="./" aria-label="Relay home">Relay</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="./#problem">Why Relay</a>
+        <a href="./#reasoning">How it works</a>
+        <a href="./#whatsapp">WhatsApp</a>
+        <a href="technology">Technology</a>
+        <a href="capabilities" aria-current="page">Capabilities</a>
+        <a href="technology#security">Security</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" href="#" data-app-login>Log in</a>
+        <a class="btn btn--solid" href="demo">Request a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead lit">
+      <div class="wrap">
+        <p class="eyebrow">Capabilities</p>
+        <h1 class="display">What Relay does today.</h1>
+        <p class="lede">An honest list. Each capability is labelled by what you would get if you ran Relay now. Nothing marked planned is available.</p>
+        <div class="legend block"><span><i class="status status--live">Implemented</i> in use and tested</span><span><i class="status status--exp">Experimental</i> built and tested, not in everyday use</span><span><i class="status status--plan">Planned</i> designed, not built</span></div>
+      </div>
+    </section>
+
+    <section class="sec sec--tight">
+      <div class="wrap">
+        <div class="table-wrap">
+          <table class="spec spec--stack">
+            <caption class="sr-only">Relay capabilities by area, with status</caption>
+            <thead><tr><th scope="col">Capability</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Owner Chat</th><td data-label="What it does">Talk to Relay in plain language in the dashboard. It plans, uses its tools and answers from what it actually did.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">“Message yourself” channel</th><td data-label="What it does">The same assistant inside your own WhatsApp chat with yourself, including approvals by code.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Intent router</th><td data-label="What it does">Greetings, status questions, reports and common reminders answered by rules, with no model call.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Approval policy</th><td data-label="What it does">Six categories from read-only to destructive. Messages to other people, sensitive and destructive actions wait for you.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Resumable runs</th><td data-label="What it does">Long requests are checkpointed and can continue after a restart.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">WhatsApp sync</th><td data-label="What it does">Linked-device sync of chats and groups, with a reconcile pass that finds and fills gaps.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Inbox overview</th><td data-label="What it does">Who is waiting for a reply, and summaries of a chat or group on request.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Drafts and approved sending</th><td data-label="What it does">Replies drafted for you, sent through your number only after approval.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Tasks and follow-ups</th><td data-label="What it does">Create, list and update tasks from a sentence; follow-ups from conversations and agent reports.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Reminders and repeats</th><td data-label="What it does">Time-zone-aware reminders delivered to your own chat; repeating schedules.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Daily report and notices</th><td data-label="What it does">A daily summary at your chosen time; switchable notices for approvals, reminders, failures, tasks and connection alerts.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Contacts and notes</th><td data-label="What it does">Contact records, notes and tags; matched by name when you mention someone.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Knowledge base (RAG)</th><td data-label="What it does">PDF, DOCX, CSV and text documents searched by meaning and keyword together.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Owner memory</th><td data-label="What it does">Facts and preferences you ask Relay to remember, searched when relevant.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">External agents</th><td data-label="What it does">Connect other agents through a scoped, rate-limited API; delegate work and collect their reports.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Work engine</th><td data-label="What it does">Durable background jobs with leases, worker pools, retries and a dead-job state for inspection.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Activity and audit</th><td data-label="What it does">Activity feed with correlation IDs; hash-chained audit log.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Credential vault</th><td data-label="What it does">Secrets encrypted with AES-256-GCM.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Testing area</th><td data-label="What it does">Scenario checks run against the live system, with pass and fail recorded as they are.</td><td data-label="Status"><i class="status status--live">Implemented</i></td></tr>
+              <tr><th scope="row">Contact Mode agents</th><td data-label="What it does">Agents that reply to contacts with their own tools, per-contact memory and handoff to you.</td><td data-label="Status"><i class="status status--exp">Experimental</i></td></tr>
+              <tr><th scope="row">Workflows</th><td data-label="What it does">Visual workflows with 16 node types (triggers, logic, actions).</td><td data-label="Status"><i class="status status--exp">Experimental</i></td></tr>
+              <tr><th scope="row">Talent matching</th><td data-label="What it does">Opportunity posts read by the local model and matched to people by rules, with borderline cases for review.</td><td data-label="Status"><i class="status status--exp">Experimental</i></td></tr>
+              <tr><th scope="row">Copilot replies</th><td data-label="What it does">Contact Mode drafts that you approve one by one.</td><td data-label="Status"><i class="status status--plan">Planned</i></td></tr>
+              <tr><th scope="row">Processing Decision Engine</th><td data-label="What it does">Chooses rules, retrieval, one model call or a full plan per request, and explains why.</td><td data-label="Status"><i class="status status--plan">Planned</i></td></tr>
+              <tr><th scope="row">OCR and document vault</th><td data-label="What it does">Scanned documents and images, versioned and classified storage.</td><td data-label="Status"><i class="status status--plan">Planned</i></td></tr>
+              <tr><th scope="row">Agent Factory</th><td data-label="What it does">New specialist agents created on request.</td><td data-label="Status"><i class="status status--plan">Planned</i></td></tr>
+              <tr><th scope="row">Learning engine</th><td data-label="What it does">Improving from your corrections and outcomes.</td><td data-label="Status"><i class="status status--plan">Planned</i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Examples</p><h2 class="h2">What it looks like in a working day.</h2></div>
+          <p class="lede">Real request types Relay handles today. Names are made up.</p>
+        </div>
+        <div class="cards cards--2">
+          <article class="card"><p class="card__k">Morning catch-up</p><h3>“Who is waiting for my reply?”</h3><p>Relay lists the chats where the last message is from someone else and you have not answered, with one line on each. Ask “summarise the Site Team group” for the detail.</p><p class="muted">inbox_overview · conversation_read</p></article>
+          <article class="card"><p class="card__k">Reply with approval</p><h3>“Draft a reply to Meera saying the quote is ready.”</h3><p>Relay writes the draft and holds it. You approve in the dashboard or with the code it sends to your own chat; only then does it go out from your number.</p><p class="muted">draft_reply · send_draft · approval</p></article>
+          <article class="card"><p class="card__k">Reminder</p><h3>“Remind me in 2 hours to call the bank.”</h3><p>Handled by rules with no model call. Two hours later the reminder arrives in Owner Chat and in your “Message yourself” chat.</p><p class="muted">reminder_create</p></article>
+          <article class="card"><p class="card__k">Knowledge</p><h3>“What is our refund policy for annual plans?”</h3><p>Relay searches your uploaded policy documents and answers from the matching passage, or says it did not find one.</p><p class="muted">kb_search</p></article>
+          <article class="card"><p class="card__k">Status</p><h3>“Pending tasks?”</h3><p>Answered straight from the database in a moment. No model, no approval: it only reads.</p><p class="muted">intent router</p></article>
+          <article class="card"><p class="card__k">Agents</p><h3>“Summarise today's agent reports and create follow-ups.”</h3><p>Relay reads the reports your connected agents filed, summarises them and creates a follow-up task for each open point.</p><p class="muted">agent_reports · followup_tasks_create</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Limits</p><h2 class="h2">What Relay does not do.</h2></div>
+          <p class="lede">Knowing the limits is part of trusting a tool.</p>
+        </div>
+        <ul class="checks checks--no cards cards--2">
+          <li><b>No bulk or unsolicited messaging.</b> Relay sends one approved message at a time to people you already talk to.</li>
+          <li><b>No cloud AI.</b> If the local model is busy or slow, Relay waits or answers by rules; it does not fall back to a cloud service.</li>
+          <li><b>No reading of scanned images yet.</b> Only text-based documents are searchable today.</li>
+          <li><b>No access from this website.</b> Requesting a demo does not create an account or open a Relay system.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="panel closing__inner">
+          <p class="eyebrow">Request a demo</p>
+          <h2 class="h2">See these on your kind of work.</h2>
+          <p>Tell us what you want Relay to handle and we will show it on a running system.</p>
+          <div class="hero__actions"><a class="btn btn--solid btn--lg" href="demo">Request a demo</a><a class="btn btn--glass btn--lg" href="technology">How it is built</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="wordmark wordmark--sm" href="./">Relay</a>
+      <span class="muted">Local-first agentic AI</span>
+      <nav aria-label="Footer"><a href="technology">Technology</a><a href="capabilities">Capabilities</a><a href="technology#security">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

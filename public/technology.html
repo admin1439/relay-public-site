@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Relay is built — local AI, RAG, WhatsApp and agents</title>
+  <meta name="description" content="Relay's architecture: local models through Ollama, hybrid retrieval with pgvector and full-text search, a WhatsApp linked device, Owner and Contact modes, durable scheduling, agents, a hash-chained audit trail and a local-first security model.">
+  <meta name="theme-color" content="#0f1a14">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Relay">
+  <meta property="og:title" content="How Relay is built">
+  <meta property="og:description" content="Local models, hybrid retrieval, a WhatsApp linked device, approvals and a hash-chained audit trail, all on your own machine.">
+  <link rel="canonical" href="https://relay.gsrtechno.in/technology">
+  <meta property="og:url" content="https://relay.gsrtechno.in/technology">
+  <meta property="og:image" content="https://relay.gsrtechno.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://relay.gsrtechno.in/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--rule" data-nav>
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="./" aria-label="Relay home">Relay</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="./#problem">Why Relay</a>
+        <a href="./#reasoning">How it works</a>
+        <a href="./#whatsapp">WhatsApp</a>
+        <a href="technology" aria-current="page">Technology</a>
+        <a href="capabilities">Capabilities</a>
+        <a href="#security">Security</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" href="#" data-app-login>Log in</a>
+        <a class="btn btn--solid" href="demo">Request a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead lit">
+      <div class="wrap">
+        <p class="eyebrow">Technology</p>
+        <h1 class="display">How Relay is built.</h1>
+        <p class="lede">Relay is one application that runs on your own PC: a web dashboard, an API with an agent runtime, durable queues, a PostgreSQL database and local language models. This page explains each part and how a request moves through it. Labels show what is <i class="status status--live">Implemented</i>, <i class="status status--exp">Experimental</i> or <i class="status status--plan">Planned</i>.</p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#architecture">Architecture</a><a href="#local-ai">Local AI</a><a href="#flow">A request, step by step</a><a href="#rag">Knowledge retrieval</a><a href="#whatsapp">WhatsApp</a><a href="#modes">Owner and Contact modes</a><a href="#tasks">Tasks and scheduling</a><a href="#agents">Agents</a><a href="#audit">Activity and audit</a><a href="#security">Security</a><a href="#stack">Tech stack</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Architecture diagram -->
+    <section id="architecture" class="sec sec--tight">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Architecture</p><h2 class="h2">Everything inside one boundary.</h2></div>
+          <p class="lede">Requests come in through three channels. The core understands them, plans and applies the rules. Execution runs the work durably. The foundation keeps state, knowledge, secrets and the audit trail. Only WhatsApp itself, agents you have connected, and a web page you ask it to read, sit outside.</p>
+        </div>
+        <figure class="panel diagram">
+          <div class="diagram__scroll" tabindex="0" role="region" aria-label="Architecture diagram (scrolls sideways on small screens)">
+            <svg class="wide" viewBox="0 0 1100 500" role="img" aria-labelledby="arch-t arch-d">
+              <title id="arch-t">Relay architecture</title>
+              <desc id="arch-d">On your PC: channels (Owner Chat dashboard, WhatsApp linked device, Agent API) feed the core (intent router, owner agent, capability registry, approval policy), which hands work to execution (work engine, scheduler, agents and workflows, WhatsApp sender) and local models in Ollama. A foundation of PostgreSQL, knowledge and memory, the credential vault and the audit chain sits underneath. Outside the PC: WhatsApp, external agents, and public web pages that are read only on request.</desc>
+              <defs>
+                <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0 0 L8 4 L0 8 z"/></marker>
+                <marker id="ahk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow--key" d="M0 0 L8 4 L0 8 z"/></marker>
+              </defs>
+              <!-- outside -->
+              <text class="dg-s" x="20" y="46">OUTSIDE YOUR PC</text>
+              <rect class="dg-box dg-box--ext" x="20" y="160" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="188">WhatsApp</text><text class="dg-s" x="36" y="208">your own account</text>
+              <rect class="dg-box dg-box--ext" x="20" y="260" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="288">External agents</text><text class="dg-s" x="36" y="308">only if you connect</text>
+              <rect class="dg-box dg-box--ext" x="20" y="390" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="418">Public web</text><text class="dg-s" x="36" y="438">read on request</text>
+              <!-- zone -->
+              <rect class="dg-zone" x="200" y="20" width="880" height="460" rx="22"/>
+              <text class="dg-zone-label" x="222" y="46">YOUR PC</text>
+              <!-- channels -->
+              <rect class="dg-box" x="222" y="60" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="86">Owner Chat</text><text class="dg-s" x="236" y="105">dashboard</text>
+              <rect class="dg-box" x="222" y="160" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="188">WhatsApp device</text><text class="dg-s" x="236" y="208">linked, like Web</text>
+              <rect class="dg-box" x="222" y="260" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="288">Agent API</text><text class="dg-s" x="236" y="308">scoped tokens</text>
+              <!-- core -->
+              <rect class="dg-box" x="440" y="60" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="84">Intent router</text><text class="dg-s" x="454" y="103">simple asks: no model</text>
+              <rect class="dg-box dg-box--key" x="440" y="136" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="160">Owner agent</text><text class="dg-s" x="454" y="179">plan · tools · verify</text>
+              <rect class="dg-box" x="440" y="212" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="236">Capability registry</text><text class="dg-s" x="454" y="255">30 owner tools</text>
+              <rect class="dg-box" x="440" y="288" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="312">Approval policy</text><text class="dg-s" x="454" y="331">6 categories</text>
+              <!-- execution -->
+              <rect class="dg-box" x="680" y="60" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="84">Work engine</text><text class="dg-s" x="694" y="103">leases · retries</text>
+              <rect class="dg-box" x="680" y="136" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="160">Scheduler</text><text class="dg-s" x="694" y="179">reminders · repeats</text>
+              <rect class="dg-box" x="680" y="212" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="236">Agents · workflows</text><text class="dg-s" x="694" y="255">runtime · 16 nodes</text>
+              <rect class="dg-box" x="680" y="288" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="312">WhatsApp sender</text><text class="dg-s" x="694" y="331">approved only</text>
+              <!-- models -->
+              <rect class="dg-box dg-box--key" x="900" y="60" width="160" height="132" rx="10"/><text class="dg-t" x="914" y="86">Ollama</text><text class="dg-s" x="914" y="110">qwen2.5:3b</text><text class="dg-s" x="914" y="128">-instruct</text><text class="dg-s" x="914" y="152">nomic-embed</text><text class="dg-s" x="914" y="170">-text</text>
+              <rect class="dg-box" x="900" y="212" width="160" height="56" rx="10"/><text class="dg-t" x="914" y="236">Notices</text><text class="dg-s" x="914" y="255">to your own chat</text>
+              <!-- foundation -->
+              <rect class="dg-box" x="222" y="400" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="426">PostgreSQL 16</text><text class="dg-s" x="236" y="445">tasks · chats · contacts</text>
+              <rect class="dg-box" x="440" y="400" width="200" height="60" rx="10"/><text class="dg-t" x="454" y="426">Knowledge · memory</text><text class="dg-s" x="454" y="445">pgvector + full-text</text>
+              <rect class="dg-box" x="680" y="400" width="190" height="60" rx="10"/><text class="dg-t" x="694" y="426">Credential vault</text><text class="dg-s" x="694" y="445">AES-256-GCM</text>
+              <rect class="dg-box" x="900" y="400" width="160" height="60" rx="10"/><text class="dg-t" x="914" y="426">Audit chain</text><text class="dg-s" x="914" y="445">hash-linked</text>
+              <!-- wires: outside to channels -->
+              <path class="dg-w" d="M170 192 H218" marker-end="url(#ah)"/>
+              <path class="dg-w" d="M170 292 H218" marker-end="url(#ah)"/>
+              <!-- channels bus to core -->
+              <path class="dg-w" d="M402 90 H420 M402 192 H420 M402 292 H420 M420 90 V292"/>
+              <path class="dg-w dg-w--key" d="M420 88 H436" marker-end="url(#ahk)"/>
+              <path class="dg-w" d="M420 164 H436" marker-end="url(#ah)"/>
+              <!-- core internal -->
+              <path class="dg-w dg-w--key" d="M540 116 V132" marker-end="url(#ahk)"/>
+              <path class="dg-w" d="M540 192 V208" marker-end="url(#ah)"/>
+              <path class="dg-w" d="M540 268 V284" marker-end="url(#ah)"/>
+              <!-- core to execution bus -->
+              <path class="dg-w" d="M640 164 H660 M660 88 V316 M660 88 H676 M660 164 H676 M660 240 H676 M640 316 H676"/>
+              <!-- execution to models -->
+              <path class="dg-w dg-w--key" d="M870 88 H896" marker-end="url(#ahk)"/>
+              <path class="dg-w" d="M870 240 H896" marker-end="url(#ah)"/>
+              <!-- sender out to WhatsApp (drawn under the zone edge) -->
+              <path class="dg-w" d="M775 344 V372 H190 V214 H174" marker-end="url(#ah)"/>
+              <!-- foundation -->
+              <path class="dg-w" d="M312 324 V396 M540 344 V396 M960 268 V396" marker-end="url(#ah)"/>
+            </svg>
+          </div>
+          <figcaption class="caption">Simplified. Every service listens only on the local machine. The dashed boxes are outside your PC; the line from the WhatsApp sender is the only path a message to another person takes, and only after approval.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Local AI -->
+    <section id="local-ai" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Local AI · Ollama</p><h2 class="h2">Small local models, used only when they are needed.</h2></div>
+          <p class="lede">Relay talks to language models through Ollama on the same PC. No prompt, message or document is sent to a cloud AI provider.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card__top"><p class="card__k">Reasoning model</p><i class="status status--live">Implemented</i></div><h3>Qwen 2.5 · 3B Instruct</h3><p>A 3-billion-parameter instruction model (about 2 GB). It reads the request, decides which capability to use next and writes the reply. It answers in structured JSON, which Relay validates before acting.</p></article>
+          <article class="card"><div class="card__top"><p class="card__k">Embedding model</p><i class="status status--live">Implemented</i></div><h3>nomic-embed-text</h3><p>Turns documents, memory and queries into 768-dimension vectors for search by meaning. Relay only embeds when that model is already loaded, so search never forces a slow model swap.</p></article>
+          <article class="card"><div class="card__top"><p class="card__k">Resource policy</p><i class="status status--live">Implemented</i></div><h3>One model call at a time</h3><p>On an ordinary PC a model call can take tens of seconds, so Relay runs one at a time and keeps the model out of the way: greetings, status questions, reports and most reminders are handled by rules, with no model call.</p></article>
+        </div>
+        <div class="callout block"><b>Planned:</b> a Processing Decision Engine that chooses, for every request, between rules, retrieval, a single model call or a full plan, and explains the choice. It is designed and benchmarked against today's router, not built yet. <i class="status status--plan">Planned</i></div>
+      </div>
+    </section>
+
+    <!-- Request flow -->
+    <section id="flow" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">A request, step by step</p><h2 class="h2">From a sentence to a verified result.</h2></div>
+          <p class="lede">What happens when you write “Remind me to call Asha at 5 and tell her the invoice went out” in Owner Chat or your “Message yourself” chat.</p>
+        </div>
+        <ol class="flow">
+          <li><b>Receive</b><span>The message arrives from the dashboard or your own WhatsApp chat and gets a correlation ID.</span></li>
+          <li><b>Route</b><span>Rules recognise greetings, status questions, reports and reminders. Those are answered from your records without a model.</span></li>
+          <li><b>Plan</b><span>Otherwise the owner agent asks the local model for one decision at a time, offering only the capabilities this request needs.</span></li>
+          <li><b>Act</b><span>Each tool call is checked against the request's scope and a budget. Internal actions run; the result is recorded.</span></li>
+          <li class="gate"><b>Approve</b><span>A message to Asha is drafted and held. You approve in the dashboard or reply with a code in WhatsApp.</span></li>
+          <li><b>Verify</b><span>The reply is built only from recorded actions. A claim with no matching action is removed.</span></li>
+          <li><b>Report</b><span>You get the result. Each step stays in the activity log under the same ID, and long runs can resume after a restart.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RAG -->
+    <section id="rag" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Knowledge retrieval (RAG)</p><h2 class="h2">Search by meaning and by keyword, together.</h2></div>
+          <p class="lede">Upload documents to the knowledge base and Relay can answer from them, in Owner Chat and in Contact Mode agents. Answers can point to the passage they came from.</p>
+        </div>
+        <ol class="flow">
+          <li><b>Ingest</b><span>PDF, Word (DOCX), CSV and plain text. Text is extracted on your PC.</span></li>
+          <li><b>Chunk</b><span>Documents are split into overlapping passages that keep their source.</span></li>
+          <li><b>Index</b><span>Each passage gets a vector (pgvector, HNSW index) and a PostgreSQL full-text entry.</span></li>
+          <li><b>Search</b><span>A question runs both searches: semantic similarity and keyword ranking.</span></li>
+          <li><b>Fuse</b><span>Results are merged with reciprocal rank fusion, so a passage that ranks well in both wins.</span></li>
+          <li><b>Filter</b><span>Weak matches below a relevance threshold are dropped instead of padding the answer.</span></li>
+        </ol>
+        <div class="split block">
+          <ul class="checks">
+            <li><b>Works without the embedding model.</b> If it is not loaded, keyword search still answers.</li>
+            <li><b>Memory uses the same engine.</b> Facts you ask Relay to remember are searched the same way.</li>
+          </ul>
+          <ul class="checks checks--no">
+            <li><b>No OCR yet.</b> Scanned PDFs and images are not read. <i class="status status--plan">Planned</i></li>
+            <li><b>No document vault yet.</b> Versioned, classified document storage is designed, not built. <i class="status status--plan">Planned</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp -->
+    <section id="whatsapp" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">WhatsApp linked device</p><h2 class="h2">Your number, your chats, kept in sync.</h2></div>
+          <p class="lede">Relay links to your WhatsApp as a device, the way WhatsApp Web does: you scan a QR code once from your phone. It does not use the WhatsApp Business API, so your existing number, chats and groups stay as they are.</p>
+        </div>
+        <div class="cards cards--2">
+          <article class="card"><div class="card__top"><h3>Sync and reconcile</h3><i class="status status--live">Implemented</i></div><p>Messages arrive in real time. A reconcile pass compares the chats Relay holds against what the linked device reports, and fills gaps after Relay or the PC was offline.</p></article>
+          <article class="card"><div class="card__top"><h3>“Message yourself” as a command line</h3><i class="status status--live">Implemented</i></div><p>Your own chat with yourself is Relay's private channel. Write a request there; replies, approvals and notices come back there and nowhere else.</p></article>
+          <article class="card"><div class="card__top"><h3>Notices you choose</h3><i class="status status--live">Implemented</i></div><p>Separate switches for approval requests, reminders, failures, completed or failed tasks, the daily report and connection alerts.</p></article>
+          <article class="card"><div class="card__top"><h3>Sending, only with approval</h3><i class="status status--live">Implemented</i></div><p>A message to another person is drafted, held and sent only after you approve it. Relay never sends bulk or unsolicited messages.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modes -->
+    <section id="modes" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Owner Mode and Contact Mode</p><h2 class="h2">Two agents, kept apart.</h2></div>
+          <p class="lede">Relay works for you in one mode and can talk to your contacts in another. They use different tools, different memory and different rules, so a contact can never reach your owner capabilities.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="spec spec--stack">
+            <thead><tr><th scope="col"></th><th scope="col">Owner Mode</th><th scope="col">Contact Mode</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Status</th><td data-label="Owner Mode"><i class="status status--live">Implemented</i> in daily use</td><td data-label="Contact Mode"><i class="status status--exp">Experimental</i> built and tested, not yet switched on for real contacts</td></tr>
+              <tr><th scope="row">Who talks to it</th><td data-label="Owner Mode">You, in Owner Chat or your “Message yourself” chat</td><td data-label="Contact Mode">A contact, in their chat with you, when you assign an agent to it</td></tr>
+              <tr><th scope="row">Tools</th><td data-label="Owner Mode">30 owner capabilities: tasks, reminders, follow-ups, contacts, conversations, drafts, sending, memory, knowledge, agents, reports and system status</td><td data-label="Contact Mode">A small separate set: knowledge search, read and update the contact's record, notes and tags, remember a fact, schedule a follow-up message, hand off to you</td></tr>
+              <tr><th scope="row">Memory</th><td data-label="Owner Mode">Your own facts and preferences (owner scope)</td><td data-label="Contact Mode">Facts about that contact and summaries of that conversation, per contact</td></tr>
+              <tr><th scope="row">Rules</th><td data-label="Owner Mode">Approval by category; request-scope guard; budgets; claim check on every reply</td><td data-label="Contact Mode">Hand off to you on keywords or when unsure; iteration limit; told never to invent prices or policies; individual tools can require approval</td></tr>
+              <tr><th scope="row">Reply mode</th><td data-label="Owner Mode">Answers you directly</td><td data-label="Contact Mode">Automatic replies when enabled. Copilot mode, where you approve each drafted reply, is <i class="status status--plan">Planned</i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasks -->
+    <section id="tasks" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Tasks, scheduling, reminders</p><h2 class="h2">Say it once. Relay keeps track.</h2></div>
+          <p class="lede">Tasks, reminders and follow-ups are created from plain sentences and stored in your database, not in a chat history.</p>
+        </div>
+        <div class="cards cards--4">
+          <article class="card"><h3>Tasks</h3><p>Create, list and update tasks by asking. “Pending tasks?” is answered straight from the database.</p><i class="status status--live">Implemented</i></article>
+          <article class="card"><h3>Reminders</h3><p>“In 2 hours”, “at 6 pm”, “tomorrow at 9:30” are parsed by rules; other phrasings go to the model. The reminder arrives in Owner Chat and your own WhatsApp chat.</p><i class="status status--live">Implemented</i></article>
+          <article class="card"><h3>Repeats</h3><p>Recurring schedules use standard recurrence rules, evaluated in your time zone and safe across daylight-saving changes.</p><i class="status status--live">Implemented</i></article>
+          <article class="card"><h3>Follow-ups and reports</h3><p>Follow-up tasks from a conversation or an agent report, and a daily report at the time you set.</p><i class="status status--live">Implemented</i></article>
+        </div>
+        <div class="callout callout--info block"><b>Durable by design.</b> Background work runs on a work engine with leases, separate worker pools (AI, quick, external, maintenance), idempotency keys and retries. A job that keeps failing is parked as dead for inspection instead of being retried for ever, and work survives a restart.</div>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Agents and coordination</p><h2 class="h2">One owner agent, with helpers it can call.</h2></div>
+          <p class="lede">The owner agent is the coordinator. It can hand a piece of work to another agent, collect what agents report and turn it into follow-ups.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card__top"><h3>Owner agent</h3><i class="status status--live">Implemented</i></div><p>Plans with the local model, one decision at a time, with checkpoints so a long run can be resumed. Every run is visible in the dashboard.</p></article>
+          <article class="card"><div class="card__top"><h3>External agents</h3><i class="status status--live">Implemented</i></div><p>Other agents connect through the Agent API with their own credentials, the scopes you grant and a rate limit. Revoking a token cuts them off at once. Their output is treated as untrusted data.</p></article>
+          <article class="card"><div class="card__top"><h3>Delegation and reports</h3><i class="status status--live">Implemented</i></div><p>The owner agent can delegate work, read agent reports, save reports and create follow-up tasks from them.</p></article>
+          <article class="card"><div class="card__top"><h3>Workflows</h3><i class="status status--exp">Experimental</i></div><p>A workflow engine with 16 node types: triggers, logic and actions. Built and tested, not yet in everyday use.</p></article>
+          <article class="card"><div class="card__top"><h3>Talent matching</h3><i class="status status--exp">Experimental</i></div><p>Reads opportunity posts, extracts the requirements with the local model and matches them to people by rules, with borderline cases sent to you for review.</p></article>
+          <article class="card"><div class="card__top"><h3>Agent Factory and learning</h3><i class="status status--plan">Planned</i></div><p>Creating new specialist agents on request, and learning from your corrections, are designed but not built.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit -->
+    <section id="audit" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Activity, audit and reporting</p><h2 class="h2">You can see what it did, and prove it.</h2></div>
+          <p class="lede">Relay records its own work as it goes, so “what happened?” always has an answer.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>Activity feed</h3><p>A timeline of requests, tool calls, approvals, messages and failures, each with its correlation ID so a whole request can be followed end to end.</p><i class="status status--live">Implemented</i></article>
+          <article class="card"><h3>Hash-chained audit log</h3><p>Each audit entry stores the hash of the one before it. Editing or deleting an old entry breaks the chain, so tampering is detectable.</p><i class="status status--live">Implemented</i></article>
+          <article class="card"><h3>Built-in tests</h3><p>A Testing area runs a catalogue of scenario checks against the running system and records which passed and which failed, without hiding failures.</p><i class="status status--live">Implemented</i></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Security, privacy, local-first</p><h2 class="h2">Your data stays on your machine.</h2></div>
+          <p class="lede">Local-first is the design, not a setting. Here is exactly what stays and what leaves.</p>
+        </div>
+        <div class="split split--even">
+          <div>
+            <h3 class="subhead">Stays on your PC</h3>
+            <ul class="checks">
+              <li><b>All data:</b> messages, contacts, tasks, documents, memory and the audit log, in a local PostgreSQL database.</li>
+              <li><b>All AI:</b> every model call goes to Ollama on the same machine.</li>
+              <li><b>Secrets:</b> stored in a credential vault encrypted with AES-256-GCM.</li>
+              <li><b>Access:</b> services listen only on the local machine; dashboard sessions use httpOnly, same-site cookies; roles limit who can do what.</li>
+              <li><b>Untrusted input:</b> tool results, web pages and agent output are marked as data, never as instructions.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="subhead">Leaves your PC, and when</h3>
+            <ul class="checks checks--no">
+              <li><b>WhatsApp traffic</b>, through WhatsApp itself, as with any linked device.</li>
+              <li><b>A web page</b> you ask Relay to read.</li>
+              <li><b>Calls from external agents</b> you have connected, limited to the scopes you granted.</li>
+            </ul>
+            <div class="callout block">Relay does not need a cloud AI account. This public website is separate from Relay: it is a static site, and requesting a demo does not give anyone access to a Relay system.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="sec">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow">Tech stack</p><h2 class="h2">Proven, open components.</h2></div>
+          <p class="lede">Relay is written in TypeScript end to end and runs on Windows.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="spec spec--stack">
+            <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Role</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Dashboard</th><td class="mono" data-label="Technology">Next.js 15 · React · Tailwind CSS 4</td><td data-label="Role">Owner Chat, inbox, tasks, agents, knowledge, activity, settings</td></tr>
+              <tr><th scope="row">API and agents</th><td class="mono" data-label="Technology">NestJS 11 · Fastify · Zod</td><td data-label="Role">Intent router, owner agent, tools, approvals, Agent API</td></tr>
+              <tr><th scope="row">Database</th><td class="mono" data-label="Technology">PostgreSQL 16 · Prisma</td><td data-label="Role">All records, the audit chain and the work engine's leases</td></tr>
+              <tr><th scope="row">Search</th><td class="mono" data-label="Technology">pgvector (HNSW) · full-text · pg_trgm</td><td data-label="Role">Hybrid retrieval for knowledge and memory, fast contact name search</td></tr>
+              <tr><th scope="row">Queues</th><td class="mono" data-label="Technology">Redis 7 · BullMQ</td><td data-label="Role">Durable background jobs, retries, message sending</td></tr>
+              <tr><th scope="row">Local AI</th><td class="mono" data-label="Technology">Ollama · qwen2.5:3b-instruct · nomic-embed-text</td><td data-label="Role">Reasoning and embeddings</td></tr>
+              <tr><th scope="row">WhatsApp</th><td class="mono" data-label="Technology">whatsapp-web.js · headless browser</td><td data-label="Role">Linked-device session, sync and sending</td></tr>
+              <tr><th scope="row">Scheduling</th><td class="mono" data-label="Technology">RRULE · time-zone aware</td><td data-label="Role">Reminders, repeats and the daily report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="panel closing__inner">
+          <p class="eyebrow">See it running</p>
+          <h2 class="h2">Walk through the architecture on a live Relay.</h2>
+          <p>A guided demo of Owner Chat, WhatsApp, approvals, background work and the audit trail.</p>
+          <div class="hero__actions"><a class="btn btn--solid btn--lg" href="demo">Request a demo</a><a class="btn btn--glass btn--lg" href="capabilities">See capabilities</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="wordmark wordmark--sm" href="./">Relay</a>
+      <span class="muted">Local-first agentic AI</span>
+      <nav aria-label="Footer"><a href="technology">Technology</a><a href="capabilities">Capabilities</a><a href="technology#security">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
