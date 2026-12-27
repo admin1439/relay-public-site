@@ -40,8 +40,8 @@ code { font: .86em var(--mono); color: #c9f5e6; background: rgba(70, 224, 180, .
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s, box-shadow .2s; white-space: nowrap; }
 .btn--lg { min-height: 52px; padding: 0 26px; font-size: 16px; }
-.btn--solid { background: var(--ink); color: #071018; }
-.btn--solid:hover { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .08); }
+.btn--solid { background: var(--teal); color: var(--teal-ink); } /* accent = main CTA only; dark ink on bright teal (10.2:1) */
+.btn--solid:hover { background: #6ce9c5; box-shadow: 0 0 0 4px rgba(70, 224, 180, .14); } /* dark theme: hover lighter */
 .btn--glass { background: var(--glass-2); border-color: rgba(255, 255, 255, .16); color: var(--ink); }
 .btn--glass:hover { border-color: rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .07); }
 .btn--ghost { color: var(--ink-2); }
