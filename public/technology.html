@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Relay is built — local AI, RAG, WhatsApp and agents</title>
   <meta name="description" content="Relay's architecture: local models through Ollama, hybrid retrieval with pgvector and full-text search, a WhatsApp linked device, Owner and Contact modes, durable scheduling, agents, a hash-chained audit trail and a local-first security model.">
-  <meta name="theme-color" content="#0f1a14">
+  <meta name="theme-color" content="#0a0b0d">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Relay">
@@ -122,7 +122,7 @@
               <path class="dg-w" d="M312 324 V396 M540 344 V396 M960 268 V396" marker-end="url(#ah)"/>
             </svg>
           </div>
-          <figcaption class="caption">Simplified. Every service listens only on the local machine. The dashed boxes are outside your PC; the line from the WhatsApp sender is the only path a message to another person takes, and only after approval.</figcaption>
+          <figcaption class="caption"><button type="button" class="btn btn--more" data-open="ov-arch">Open full screen</button><br>Simplified. Every service listens only on the local machine. The dashed boxes are outside your PC; the line from the WhatsApp sender is the only path a message to another person takes, and only after approval.</figcaption>
         </figure>
       </div>
     </section>
@@ -139,6 +139,7 @@
           <article class="card"><div class="card__top"><p class="card__k">Embedding model</p><i class="status status--live">Implemented</i></div><h3>nomic-embed-text</h3><p>Turns documents, memory and queries into 768-dimension vectors for search by meaning. Relay only embeds when that model is already loaded, so search never forces a slow model swap.</p></article>
           <article class="card"><div class="card__top"><p class="card__k">Resource policy</p><i class="status status--live">Implemented</i></div><h3>One model call at a time</h3><p>On an ordinary PC a model call can take tens of seconds, so Relay runs one at a time and keeps the model out of the way: greetings, status questions, reports and most reminders are handled by rules, with no model call.</p></article>
         </div>
+        <div class="sec__actions"><button type="button" class="btn btn--more" data-open="ov-models">Technology details</button></div>
         <div class="callout block"><b>Planned:</b> a Processing Decision Engine that chooses, for every request, between rules, retrieval, a single model call or a full plan, and explains the choice. It is designed and benchmarked against today's router, not built yet. <i class="status status--plan">Planned</i></div>
       </div>
     </section>
@@ -242,7 +243,7 @@
           <article class="card"><h3>Repeats</h3><p>Recurring schedules use standard recurrence rules, evaluated in your time zone and safe across daylight-saving changes.</p><i class="status status--live">Implemented</i></article>
           <article class="card"><h3>Follow-ups and reports</h3><p>Follow-up tasks from a conversation or an agent report, and a daily report at the time you set.</p><i class="status status--live">Implemented</i></article>
         </div>
-        <div class="callout callout--info block"><b>Durable by design.</b> Background work runs on a work engine with leases, separate worker pools (AI, quick, external, maintenance), idempotency keys and retries. A job that keeps failing is parked as dead for inspection instead of being retried for ever, and work survives a restart.</div>
+        <div class="callout callout--info block"><b>Durable by design.</b> Background work runs on a work engine with leases, separate worker pools (AI, quick, external, maintenance), idempotency keys and retries. A job that keeps failing is parked as dead for inspection instead of being retried for ever, and work survives a restart. <button type="button" class="btn btn--more" data-open="ov-work">View details</button></div>
       </div>
     </section>
 
@@ -347,12 +348,103 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <a class="wordmark wordmark--sm" href="./">Relay</a>
-      <span class="muted">Local-first agentic AI</span>
-      <nav aria-label="Footer"><a href="technology">Technology</a><a href="capabilities">Capabilities</a><a href="technology#security">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+  <footer class="footer footer--rich">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand"><a class="wordmark" href="./">Relay</a><p>A local-first AI employee that works through your own WhatsApp, on your own PC.</p></div>
+        <div class="footer__col"><h3>Product</h3><a href="./#problem">Why Relay</a><a href="./#reasoning">How it works</a><a href="./#whatsapp">WhatsApp and approvals</a><a href="capabilities">Capabilities</a></div>
+        <div class="footer__col"><h3>Technology</h3><a href="technology#architecture">Architecture</a><a href="technology#local-ai">Local AI</a><a href="technology#rag">Knowledge retrieval</a><a href="technology#security">Security</a></div>
+        <div class="footer__col"><h3>Relay</h3><a href="demo">Request a demo</a><a href="privacy">Privacy</a></div>
+      </div>
+      <div class="footer__base"><span>Relay · local-first agentic AI</span><span>Local models · your WhatsApp · approval before anything is sent</span></div>
     </div>
   </footer>
+
+  <dialog class="ov ov--full" id="ov-arch" aria-labelledby="ov-arch-t">
+    <div class="ov__panel"><div class="ov__inner">
+      <div class="ov__head"><div><p class="eyebrow">Architecture</p><h2 id="ov-arch-t">Every part of Relay, inside one boundary.</h2></div><button type="button" class="ov__close" data-close aria-label="Close the architecture view">&times;</button></div>
+      <div class="ov__body"><figure class="panel diagram"><div class="diagram__scroll" tabindex="0" role="region" aria-label="Architecture diagram (scrolls sideways on small screens)"><svg class="wide" viewBox="0 0 1100 500" role="img" aria-labelledby="arch-t2 arch-d2">
+              <title id="arch-t2">Relay architecture</title>
+              <desc id="arch-d2">On your PC: channels (Owner Chat dashboard, WhatsApp linked device, Agent API) feed the core (intent router, owner agent, capability registry, approval policy), which hands work to execution (work engine, scheduler, agents and workflows, WhatsApp sender) and local models in Ollama. A foundation of PostgreSQL, knowledge and memory, the credential vault and the audit chain sits underneath. Outside the PC: WhatsApp, external agents, and public web pages that are read only on request.</desc>
+              <defs>
+                <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0 0 L8 4 L0 8 z"/></marker>
+                <marker id="ahk2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow--key" d="M0 0 L8 4 L0 8 z"/></marker>
+              </defs>
+              <!-- outside -->
+              <text class="dg-s" x="20" y="46">OUTSIDE YOUR PC</text>
+              <rect class="dg-box dg-box--ext" x="20" y="160" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="188">WhatsApp</text><text class="dg-s" x="36" y="208">your own account</text>
+              <rect class="dg-box dg-box--ext" x="20" y="260" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="288">External agents</text><text class="dg-s" x="36" y="308">only if you connect</text>
+              <rect class="dg-box dg-box--ext" x="20" y="390" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="418">Public web</text><text class="dg-s" x="36" y="438">read on request</text>
+              <!-- zone -->
+              <rect class="dg-zone" x="200" y="20" width="880" height="460" rx="22"/>
+              <text class="dg-zone-label" x="222" y="46">YOUR PC</text>
+              <!-- channels -->
+              <rect class="dg-box" x="222" y="60" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="86">Owner Chat</text><text class="dg-s" x="236" y="105">dashboard</text>
+              <rect class="dg-box" x="222" y="160" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="188">WhatsApp device</text><text class="dg-s" x="236" y="208">linked, like Web</text>
+              <rect class="dg-box" x="222" y="260" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="288">Agent API</text><text class="dg-s" x="236" y="308">scoped tokens</text>
+              <!-- core -->
+              <rect class="dg-box" x="440" y="60" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="84">Intent router</text><text class="dg-s" x="454" y="103">simple asks: no model</text>
+              <rect class="dg-box dg-box--key" x="440" y="136" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="160">Owner agent</text><text class="dg-s" x="454" y="179">plan · tools · verify</text>
+              <rect class="dg-box" x="440" y="212" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="236">Capability registry</text><text class="dg-s" x="454" y="255">30 owner tools</text>
+              <rect class="dg-box" x="440" y="288" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="312">Approval policy</text><text class="dg-s" x="454" y="331">6 categories</text>
+              <!-- execution -->
+              <rect class="dg-box" x="680" y="60" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="84">Work engine</text><text class="dg-s" x="694" y="103">leases · retries</text>
+              <rect class="dg-box" x="680" y="136" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="160">Scheduler</text><text class="dg-s" x="694" y="179">reminders · repeats</text>
+              <rect class="dg-box" x="680" y="212" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="236">Agents · workflows</text><text class="dg-s" x="694" y="255">runtime · 16 nodes</text>
+              <rect class="dg-box" x="680" y="288" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="312">WhatsApp sender</text><text class="dg-s" x="694" y="331">approved only</text>
+              <!-- models -->
+              <rect class="dg-box dg-box--key" x="900" y="60" width="160" height="132" rx="10"/><text class="dg-t" x="914" y="86">Ollama</text><text class="dg-s" x="914" y="110">qwen2.5:3b</text><text class="dg-s" x="914" y="128">-instruct</text><text class="dg-s" x="914" y="152">nomic-embed</text><text class="dg-s" x="914" y="170">-text</text>
+              <rect class="dg-box" x="900" y="212" width="160" height="56" rx="10"/><text class="dg-t" x="914" y="236">Notices</text><text class="dg-s" x="914" y="255">to your own chat</text>
+              <!-- foundation -->
+              <rect class="dg-box" x="222" y="400" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="426">PostgreSQL 16</text><text class="dg-s" x="236" y="445">tasks · chats · contacts</text>
+              <rect class="dg-box" x="440" y="400" width="200" height="60" rx="10"/><text class="dg-t" x="454" y="426">Knowledge · memory</text><text class="dg-s" x="454" y="445">pgvector + full-text</text>
+              <rect class="dg-box" x="680" y="400" width="190" height="60" rx="10"/><text class="dg-t" x="694" y="426">Credential vault</text><text class="dg-s" x="694" y="445">AES-256-GCM</text>
+              <rect class="dg-box" x="900" y="400" width="160" height="60" rx="10"/><text class="dg-t" x="914" y="426">Audit chain</text><text class="dg-s" x="914" y="445">hash-linked</text>
+              <!-- wires: outside to channels -->
+              <path class="dg-w" d="M170 192 H218" marker-end="url(#ah2)"/>
+              <path class="dg-w" d="M170 292 H218" marker-end="url(#ah2)"/>
+              <!-- channels bus to core -->
+              <path class="dg-w" d="M402 90 H420 M402 192 H420 M402 292 H420 M420 90 V292"/>
+              <path class="dg-w dg-w--key" d="M420 88 H436" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M420 164 H436" marker-end="url(#ah2)"/>
+              <!-- core internal -->
+              <path class="dg-w dg-w--key" d="M540 116 V132" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M540 192 V208" marker-end="url(#ah2)"/>
+              <path class="dg-w" d="M540 268 V284" marker-end="url(#ah2)"/>
+              <!-- core to execution bus -->
+              <path class="dg-w" d="M640 164 H660 M660 88 V316 M660 88 H676 M660 164 H676 M660 240 H676 M640 316 H676"/>
+              <!-- execution to models -->
+              <path class="dg-w dg-w--key" d="M870 88 H896" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M870 240 H896" marker-end="url(#ah2)"/>
+              <!-- sender out to WhatsApp (drawn under the zone edge) -->
+              <path class="dg-w" d="M775 344 V372 H190 V214 H174" marker-end="url(#ah2)"/>
+              <!-- foundation -->
+              <path class="dg-w" d="M312 324 V396 M540 344 V396 M960 268 V396" marker-end="url(#ah2)"/>
+            </svg></div>
+   <figcaption class="caption">Every service listens only on the local machine. Dashed boxes are outside your PC; a message to another person leaves only through the WhatsApp sender, after approval.</figcaption></figure>
+   <div class="cards">
+    <article class="card"><p class="card__k">Channels</p><h3>Three ways in</h3><p>Owner Chat in the dashboard, your WhatsApp “Message yourself” chat through the linked device, and the scoped Agent API for agents you connect.</p></article>
+    <article class="card"><p class="card__k">Core</p><h3>Understand, plan, check</h3><p>The intent router answers simple requests by rules. The owner agent plans the rest with the local model, using only the capabilities a request needs, under the approval policy.</p></article>
+    <article class="card"><p class="card__k">Execution and foundation</p><h3>Durable and recorded</h3><p>A work engine with leases and retries, a scheduler, the agent runtime and workflows, on PostgreSQL with pgvector, a credential vault and a hash-chained audit log.</p></article>
+   </div></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#architecture">Read the technology page</a><button type="button" class="btn btn--glass" data-close>Close</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-models" aria-labelledby="ov-models-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Local AI · Implemented</p><h2 id="ov-models-t">How Relay uses its models.</h2></div><button type="button" class="ov__close" data-close aria-label="Close local AI details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Served by</dt><dd>Ollama on the same PC. No prompt, message or document goes to a cloud AI provider.</dd><dt>Reasoning</dt><dd>Qwen 2.5 3B Instruct (about 2 GB): understands the request, picks the next capability and writes the reply.</dd><dt>Embeddings</dt><dd>nomic-embed-text (768 dimensions) for documents, memory and queries.</dd><dt>Output</dt><dd>Structured JSON decisions, validated before any action; an invalid answer gets up to two short repair turns.</dd><dt>Resources</dt><dd>One model call at a time. Greetings, status, reports and most reminders are handled by rules, because a model call on an ordinary PC can take tens of seconds.</dd><dt>When unavailable</dt><dd>The dashboard says so, rules still answer, and keyword search still works. Relay never falls back to a cloud service.</dd></dl></div>
+      <div class="ov__foot"><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-work" aria-labelledby="ov-work-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Work engine · Implemented</p><h2 id="ov-work-t">Background work that survives restarts.</h2></div><button type="button" class="ov__close" data-close aria-label="Close work engine details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Queue</dt><dd>Each job is a row in PostgreSQL, idempotent by key, picked up under a lease.</dd><dt>Pools</dt><dd>AI (1 at a time), quick (4), external (4) and maintenance (1), so a slow model call never blocks quick work.</dd><dt>Failures</dt><dd>Retried where safe; a job that keeps failing is parked as dead for inspection instead of retrying for ever.</dd><dt>Pressure</dt><dd>Each pool is bounded: when it is full, new work is refused with a clear “busy” answer rather than piling up.</dd><dt>Delivery</dt><dd>Messages go through their own durable queue on Redis (BullMQ).</dd></dl></div>
+      <div class="ov__foot"><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relay — agentic AI that understands, plans and orchestrates the work</title>
   <meta name="description" content="Relay is a local-first agentic AI platform. It understands a request, plans it with the right capabilities, orchestrates agents and queues, verifies the result, and asks for your approval before anything consequential.">
-  <meta name="theme-color" content="#0f1a14">
+  <meta name="theme-color" content="#0a0b0d">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Relay">
@@ -54,17 +54,18 @@
     <section class="hero lit">
       <div class="wrap hero__grid">
         <div class="hero__copy">
+          <p class="chip"><i>Local</i> Runs on your own PC · no cloud AI</p>
           <p class="eyebrow">Agentic AI platform · local-first</p>
-          <h1 class="display">It understands. It plans. <span class="grad">It orchestrates the work.</span></h1>
+          <h1 class="display">It understands. It plans. It <span class="grad">orchestrates</span> the work.</h1>
           <p class="lede">Relay turns one sentence into a verified result. It works out what you meant, chooses the right capabilities, runs them across agents and durable queues, and stops for your approval before anything leaves your hands.</p>
           <div class="hero__actions">
             <a class="btn btn--solid btn--lg" href="demo">Request a demo</a>
-            <a class="btn btn--glass btn--lg" href="#architecture">See the architecture</a>
+            <a class="btn btn--glass btn--lg" href="technology#flow" data-open="ov-how">See how it works</a>
           </div>
           <p class="hero__proof"><span>Local models through Ollama</span><span>30 owner capabilities</span><span>Approval before anything is sent</span><span>Every step traced</span></p>
         </div>
 
-        <div class="hero__viz">
+        <div class="hero__viz" data-parallax="0.05">
           <div class="field" data-field>
             <div class="field__stage" data-field-stage>
               <div class="field__layer field__grid" aria-hidden="true"></div>
@@ -223,6 +224,7 @@
               <li>Approve in the dashboard or with a code in WhatsApp</li>
               <li>No bulk or unsolicited messaging, ever</li>
             </ul>
+            <div class="sec__actions"><button type="button" class="btn btn--more" data-open="ov-approval">How approvals work</button></div>
           </div>
         </div>
       </div>
@@ -235,6 +237,7 @@
           <div><p class="eyebrow">Architecture</p><h2 class="h2">Every part of Relay, and how they talk.</h2></div>
           <p class="lede">Select a component to see what it does and what it connects to, or trace a request end to end. These are the components in Relay today, all running on one machine. The trace is an animation, not live data.</p>
         </div>
+        <div class="sec__actions reveal"><a class="btn btn--more" href="technology#architecture" data-open="ov-arch">Explore the architecture</a></div>
         <div class="arch reveal">
           <div class="panel graph"><div class="graph__scroll" tabindex="0" role="region" aria-label="Architecture graph (scrolls sideways on small screens)"><svg viewBox="0 0 860 600" data-graph role="group" aria-label="Relay components"></svg></div></div>
           <aside class="panel info" data-graph-info aria-live="polite">
@@ -255,11 +258,11 @@
         </div>
         <div class="legend reveal"><span><i class="status status--live">Implemented</i> in use and tested</span><span><i class="status status--exp">Experimental</i> built, not yet in everyday use</span><span><i class="status status--plan">Planned</i> designed, not built</span></div>
         <div class="cards reveal">
-          <article class="card"><div class="card__top"><h3>Owner Mode</h3><i class="status status--live">Implemented</i></div><p>You talk to Relay in Owner Chat or your “Message yourself” chat. It plans, uses its 30 capabilities and asks before acting outside.</p></article>
-          <article class="card"><div class="card__top"><h3>WhatsApp linked device</h3><i class="status status--live">Implemented</i></div><p>Your own number, linked like WhatsApp Web. Chats and groups are synced and checked against the phone.</p></article>
+          <article class="card"><div class="card__top"><h3>Owner Mode</h3><i class="status status--live">Implemented</i></div><p>You talk to Relay in Owner Chat or your “Message yourself” chat. It plans, uses its 30 capabilities and asks before acting outside.</p><button type="button" class="btn btn--more" data-open="ov-owner">Learn more</button></article>
+          <article class="card"><div class="card__top"><h3>WhatsApp linked device</h3><i class="status status--live">Implemented</i></div><p>Your own number, linked like WhatsApp Web. Chats and groups are synced and checked against the phone.</p><button type="button" class="btn btn--more" data-open="ov-wa">Learn more</button></article>
           <article class="card"><div class="card__top"><h3>Tasks, reminders, reports</h3><i class="status status--live">Implemented</i></div><p>Tasks and follow-ups from a sentence, reminders delivered to your own chat, a daily report at a time you choose.</p></article>
-          <article class="card"><div class="card__top"><h3>Knowledge retrieval (RAG)</h3><i class="status status--live">Implemented</i></div><p>Search across your PDF, Word, CSV and text documents by meaning and by keyword, combined.</p></article>
-          <article class="card"><div class="card__top"><h3>Contact Mode agents</h3><i class="status status--exp">Experimental</i></div><p>Agents that answer contacts with their own tools, memory and handoff rules. Built and tested, not yet switched on for real contacts.</p></article>
+          <article class="card"><div class="card__top"><h3>Knowledge retrieval (RAG)</h3><i class="status status--live">Implemented</i></div><p>Search across your PDF, Word, CSV and text documents by meaning and by keyword, combined.</p><button type="button" class="btn btn--more" data-open="ov-rag">Learn more</button></article>
+          <article class="card"><div class="card__top"><h3>Contact Mode agents</h3><i class="status status--exp">Experimental</i></div><p>Agents that answer contacts with their own tools, memory and handoff rules. Built and tested, not yet switched on for real contacts.</p><button type="button" class="btn btn--more" data-open="ov-contact">Learn more</button></article>
           <article class="card"><div class="card__top"><h3>Document vault and OCR</h3><i class="status status--plan">Planned</i></div><p>Scanned documents, images and a full document vault are designed, not built. Today only text-based files are read.</p></article>
         </div>
         <div class="hero__actions reveal"><a class="btn btn--solid" href="capabilities">See every capability and its status</a><a class="btn btn--glass" href="technology">Read how it is built</a></div>
@@ -342,12 +345,162 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <a class="wordmark wordmark--sm" href="./">Relay</a>
-      <span class="muted">Local-first agentic AI</span>
-      <nav aria-label="Footer"><a href="technology">Technology</a><a href="capabilities">Capabilities</a><a href="technology#security">Security</a><a href="privacy">Privacy</a><a href="demo">Request a demo</a></nav>
+  <footer class="footer footer--rich">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand"><a class="wordmark" href="./">Relay</a><p>A local-first AI employee that works through your own WhatsApp, on your own PC.</p></div>
+        <div class="footer__col"><h3>Product</h3><a href="./#problem">Why Relay</a><a href="./#reasoning">How it works</a><a href="./#whatsapp">WhatsApp and approvals</a><a href="capabilities">Capabilities</a></div>
+        <div class="footer__col"><h3>Technology</h3><a href="technology#architecture">Architecture</a><a href="technology#local-ai">Local AI</a><a href="technology#rag">Knowledge retrieval</a><a href="technology#security">Security</a></div>
+        <div class="footer__col"><h3>Relay</h3><a href="demo">Request a demo</a><a href="privacy">Privacy</a></div>
+      </div>
+      <div class="footer__base"><span>Relay · local-first agentic AI</span><span>Local models · your WhatsApp · approval before anything is sent</span></div>
     </div>
   </footer>
+
+  <dialog class="ov ov--full" id="ov-how" aria-labelledby="ov-how-t">
+    <div class="ov__panel"><div class="ov__inner">
+      <div class="ov__head"><div><p class="eyebrow">How it works</p><h2 id="ov-how-t">From one sentence to a verified result.</h2></div><button type="button" class="ov__close" data-close aria-label="Close how it works">&times;</button></div>
+      <div class="ov__body"><p class="lede">What happens when you write “Remind me to call Asha at 5 and tell her the invoice went out” in Owner Chat or your “Message yourself” chat.</p>
+   <ol class="flow">
+          <li><b>Receive</b><span>The message arrives from the dashboard or your own WhatsApp chat and gets a correlation ID.</span></li>
+          <li><b>Route</b><span>Rules recognise greetings, status questions, reports and reminders. Those are answered from your records without a model.</span></li>
+          <li><b>Plan</b><span>Otherwise the owner agent asks the local model for one decision at a time, offering only the capabilities this request needs.</span></li>
+          <li><b>Act</b><span>Each tool call is checked against the request's scope and a budget. Internal actions run; the result is recorded.</span></li>
+          <li class="gate"><b>Approve</b><span>A message to Asha is drafted and held. You approve in the dashboard or reply with a code in WhatsApp.</span></li>
+          <li><b>Verify</b><span>The reply is built only from recorded actions. A claim with no matching action is removed.</span></li>
+          <li><b>Report</b><span>You get the result. Each step stays in the activity log under the same ID, and long runs can resume after a restart.</span></li>
+        </ol>
+   <div class="split split--even">
+    <div class="card"><p class="card__k">Answered by rules, no model</p><ul class="checks"><li>Greetings and small talk</li><li>Status questions such as “pending tasks?”</li><li>Reports and most reminders (“in 2 hours”, “at 6 pm”)</li></ul></div>
+    <div class="card"><p class="card__k">Planned with the local model</p><ul class="checks"><li>Requests with several steps</li><li>Drafting a reply or a summary</li><li>Searching conversations, documents and memory</li></ul></div>
+   </div>
+   <div class="table-wrap"><table class="spec spec--stack"><thead><tr><th scope="col">Category</th><th scope="col">Example</th><th scope="col">What Relay does</th></tr></thead><tbody>
+    <tr><th scope="row">Read only</th><td data-label="Example">Reading chats, documents, records</td><td data-label="What Relay does"><i class="pill pill--run">runs</i></td></tr>
+    <tr><th scope="row">Internal</th><td data-label="Example">Tasks, reminders, notes, memory, reports</td><td data-label="What Relay does"><i class="pill pill--run">runs</i></td></tr>
+    <tr><th scope="row">Message yourself</th><td data-label="Example">Replies in your own chat</td><td data-label="What Relay does"><i class="pill pill--run">runs</i></td></tr>
+    <tr><th scope="row">External communication</th><td data-label="Example">A WhatsApp message to another person</td><td data-label="What Relay does"><i class="pill pill--wait">needs approval</i></td></tr>
+    <tr><th scope="row">Sensitive</th><td data-label="Example">Money or private information leaving Relay</td><td data-label="What Relay does"><i class="pill pill--wait">needs approval</i></td></tr>
+    <tr><th scope="row">Destructive</th><td data-label="Example">Permanently deleting data</td><td data-label="What Relay does"><i class="pill pill--wait">needs approval</i></td></tr>
+   </tbody></table></div></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#flow">More on the technology page</a><button type="button" class="btn btn--glass" data-close>Close</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--full" id="ov-arch" aria-labelledby="ov-arch-t">
+    <div class="ov__panel"><div class="ov__inner">
+      <div class="ov__head"><div><p class="eyebrow">Architecture</p><h2 id="ov-arch-t">Every part of Relay, inside one boundary.</h2></div><button type="button" class="ov__close" data-close aria-label="Close the architecture view">&times;</button></div>
+      <div class="ov__body"><figure class="panel diagram"><div class="diagram__scroll" tabindex="0" role="region" aria-label="Architecture diagram (scrolls sideways on small screens)"><svg class="wide" viewBox="0 0 1100 500" role="img" aria-labelledby="arch-t2 arch-d2">
+              <title id="arch-t2">Relay architecture</title>
+              <desc id="arch-d2">On your PC: channels (Owner Chat dashboard, WhatsApp linked device, Agent API) feed the core (intent router, owner agent, capability registry, approval policy), which hands work to execution (work engine, scheduler, agents and workflows, WhatsApp sender) and local models in Ollama. A foundation of PostgreSQL, knowledge and memory, the credential vault and the audit chain sits underneath. Outside the PC: WhatsApp, external agents, and public web pages that are read only on request.</desc>
+              <defs>
+                <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0 0 L8 4 L0 8 z"/></marker>
+                <marker id="ahk2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow--key" d="M0 0 L8 4 L0 8 z"/></marker>
+              </defs>
+              <!-- outside -->
+              <text class="dg-s" x="20" y="46">OUTSIDE YOUR PC</text>
+              <rect class="dg-box dg-box--ext" x="20" y="160" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="188">WhatsApp</text><text class="dg-s" x="36" y="208">your own account</text>
+              <rect class="dg-box dg-box--ext" x="20" y="260" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="288">External agents</text><text class="dg-s" x="36" y="308">only if you connect</text>
+              <rect class="dg-box dg-box--ext" x="20" y="390" width="150" height="64" rx="10"/><text class="dg-t" x="36" y="418">Public web</text><text class="dg-s" x="36" y="438">read on request</text>
+              <!-- zone -->
+              <rect class="dg-zone" x="200" y="20" width="880" height="460" rx="22"/>
+              <text class="dg-zone-label" x="222" y="46">YOUR PC</text>
+              <!-- channels -->
+              <rect class="dg-box" x="222" y="60" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="86">Owner Chat</text><text class="dg-s" x="236" y="105">dashboard</text>
+              <rect class="dg-box" x="222" y="160" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="188">WhatsApp device</text><text class="dg-s" x="236" y="208">linked, like Web</text>
+              <rect class="dg-box" x="222" y="260" width="180" height="64" rx="10"/><text class="dg-t" x="236" y="288">Agent API</text><text class="dg-s" x="236" y="308">scoped tokens</text>
+              <!-- core -->
+              <rect class="dg-box" x="440" y="60" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="84">Intent router</text><text class="dg-s" x="454" y="103">simple asks: no model</text>
+              <rect class="dg-box dg-box--key" x="440" y="136" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="160">Owner agent</text><text class="dg-s" x="454" y="179">plan · tools · verify</text>
+              <rect class="dg-box" x="440" y="212" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="236">Capability registry</text><text class="dg-s" x="454" y="255">30 owner tools</text>
+              <rect class="dg-box" x="440" y="288" width="200" height="56" rx="10"/><text class="dg-t" x="454" y="312">Approval policy</text><text class="dg-s" x="454" y="331">6 categories</text>
+              <!-- execution -->
+              <rect class="dg-box" x="680" y="60" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="84">Work engine</text><text class="dg-s" x="694" y="103">leases · retries</text>
+              <rect class="dg-box" x="680" y="136" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="160">Scheduler</text><text class="dg-s" x="694" y="179">reminders · repeats</text>
+              <rect class="dg-box" x="680" y="212" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="236">Agents · workflows</text><text class="dg-s" x="694" y="255">runtime · 16 nodes</text>
+              <rect class="dg-box" x="680" y="288" width="190" height="56" rx="10"/><text class="dg-t" x="694" y="312">WhatsApp sender</text><text class="dg-s" x="694" y="331">approved only</text>
+              <!-- models -->
+              <rect class="dg-box dg-box--key" x="900" y="60" width="160" height="132" rx="10"/><text class="dg-t" x="914" y="86">Ollama</text><text class="dg-s" x="914" y="110">qwen2.5:3b</text><text class="dg-s" x="914" y="128">-instruct</text><text class="dg-s" x="914" y="152">nomic-embed</text><text class="dg-s" x="914" y="170">-text</text>
+              <rect class="dg-box" x="900" y="212" width="160" height="56" rx="10"/><text class="dg-t" x="914" y="236">Notices</text><text class="dg-s" x="914" y="255">to your own chat</text>
+              <!-- foundation -->
+              <rect class="dg-box" x="222" y="400" width="180" height="60" rx="10"/><text class="dg-t" x="236" y="426">PostgreSQL 16</text><text class="dg-s" x="236" y="445">tasks · chats · contacts</text>
+              <rect class="dg-box" x="440" y="400" width="200" height="60" rx="10"/><text class="dg-t" x="454" y="426">Knowledge · memory</text><text class="dg-s" x="454" y="445">pgvector + full-text</text>
+              <rect class="dg-box" x="680" y="400" width="190" height="60" rx="10"/><text class="dg-t" x="694" y="426">Credential vault</text><text class="dg-s" x="694" y="445">AES-256-GCM</text>
+              <rect class="dg-box" x="900" y="400" width="160" height="60" rx="10"/><text class="dg-t" x="914" y="426">Audit chain</text><text class="dg-s" x="914" y="445">hash-linked</text>
+              <!-- wires: outside to channels -->
+              <path class="dg-w" d="M170 192 H218" marker-end="url(#ah2)"/>
+              <path class="dg-w" d="M170 292 H218" marker-end="url(#ah2)"/>
+              <!-- channels bus to core -->
+              <path class="dg-w" d="M402 90 H420 M402 192 H420 M402 292 H420 M420 90 V292"/>
+              <path class="dg-w dg-w--key" d="M420 88 H436" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M420 164 H436" marker-end="url(#ah2)"/>
+              <!-- core internal -->
+              <path class="dg-w dg-w--key" d="M540 116 V132" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M540 192 V208" marker-end="url(#ah2)"/>
+              <path class="dg-w" d="M540 268 V284" marker-end="url(#ah2)"/>
+              <!-- core to execution bus -->
+              <path class="dg-w" d="M640 164 H660 M660 88 V316 M660 88 H676 M660 164 H676 M660 240 H676 M640 316 H676"/>
+              <!-- execution to models -->
+              <path class="dg-w dg-w--key" d="M870 88 H896" marker-end="url(#ahk2)"/>
+              <path class="dg-w" d="M870 240 H896" marker-end="url(#ah2)"/>
+              <!-- sender out to WhatsApp (drawn under the zone edge) -->
+              <path class="dg-w" d="M775 344 V372 H190 V214 H174" marker-end="url(#ah2)"/>
+              <!-- foundation -->
+              <path class="dg-w" d="M312 324 V396 M540 344 V396 M960 268 V396" marker-end="url(#ah2)"/>
+            </svg></div>
+   <figcaption class="caption">Every service listens only on the local machine. Dashed boxes are outside your PC; a message to another person leaves only through the WhatsApp sender, after approval.</figcaption></figure>
+   <div class="cards">
+    <article class="card"><p class="card__k">Channels</p><h3>Three ways in</h3><p>Owner Chat in the dashboard, your WhatsApp “Message yourself” chat through the linked device, and the scoped Agent API for agents you connect.</p></article>
+    <article class="card"><p class="card__k">Core</p><h3>Understand, plan, check</h3><p>The intent router answers simple requests by rules. The owner agent plans the rest with the local model, using only the capabilities a request needs, under the approval policy.</p></article>
+    <article class="card"><p class="card__k">Execution and foundation</p><h3>Durable and recorded</h3><p>A work engine with leases and retries, a scheduler, the agent runtime and workflows, on PostgreSQL with pgvector, a credential vault and a hash-chained audit log.</p></article>
+   </div></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#architecture">Read the technology page</a><button type="button" class="btn btn--glass" data-close>Close</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--modal" id="ov-approval" aria-labelledby="ov-approval-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Approvals</p><h2 id="ov-approval-t">Nothing reaches another person without you.</h2></div><button type="button" class="ov__close" data-close aria-label="Close approvals">&times;</button></div>
+      <div class="ov__body"><ol class="flow flow--list">
+    <li><b>Drafted and held</b><span>Relay writes the message and stops. Nothing is sent.</span></li>
+    <li><b>You are asked</b><span>The request appears in the dashboard (Owner Chat and Pending) and in your “Message yourself” chat with a short code.</span></li>
+    <li><b>You decide</b><span>Reply APPROVE or DENY with the code in WhatsApp, or choose in the dashboard. Deny, and nothing is sent.</span></li>
+    <li><b>Sent and recorded</b><span>Only after approval does the WhatsApp sender deliver it from your number. Each step is in Activity under the request's ID.</span></li>
+   </ol>
+   <p>Reading, tasks, reminders, notes and replies in your own chat run without asking. Messages to other people, sensitive and destructive actions always wait. Relay never sends bulk or unsolicited messages.</p></div>
+      <div class="ov__foot"><button type="button" class="btn btn--glass" data-close>Got it</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-owner" aria-labelledby="ov-owner-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Owner Mode · Implemented</p><h2 id="ov-owner-t">Relay working for you.</h2></div><button type="button" class="ov__close" data-close aria-label="Close Owner Mode details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Where</dt><dd>Owner Chat in the dashboard, or your WhatsApp “Message yourself” chat.</dd><dt>Capabilities</dt><dd>30 owner tools: tasks, reminders, follow-ups, contacts, conversations, drafts, sending, memory, knowledge, agents, reports and system status.</dd><dt>Routing</dt><dd>Rules answer greetings, status questions, reports and most reminders without a model call.</dd><dt>Planning</dt><dd>Otherwise the local model makes one decision at a time as structured JSON, which Relay validates; an invalid answer gets a short repair turn.</dd><dt>Safety</dt><dd>Approval by category, a request-scope guard, budgets, and a claim check that removes anything the reply says without a matching recorded action.</dd><dt>Durability</dt><dd>Runs are checkpointed and can resume after a restart.</dd></dl></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="capabilities">All capabilities</a><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-wa" aria-labelledby="ov-wa-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">WhatsApp · Implemented</p><h2 id="ov-wa-t">Your own number, linked as a device.</h2></div><button type="button" class="ov__close" data-close aria-label="Close WhatsApp details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Linking</dt><dd>Scan a QR code once from your phone, as with WhatsApp Web. No WhatsApp Business API.</dd><dt>Sync</dt><dd>New messages arrive in real time. Relay re-checks your phone every 10 minutes and after every reconnect, and fills in anything it missed.</dd><dt>Command chat</dt><dd>Your “Message yourself” chat is Relay’s private channel: requests in, answers, approvals and notices out.</dd><dt>Notices</dt><dd>Separate switches for approval requests, reminders, failures, completed or failed tasks, the daily report and connection alerts.</dd><dt>Sending</dt><dd>Only after your approval, one message at a time. Groups, broadcasts, status and channels are never answered.</dd><dt>Contacts</dt><dd>Automatic replies to a contact stay off unless you switch them on for that contact (Contact Mode, experimental). Reply from your phone and the conversation is handed back to you.</dd></dl></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#whatsapp">WhatsApp on the technology page</a><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-rag" aria-labelledby="ov-rag-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Knowledge retrieval · Implemented</p><h2 id="ov-rag-t">Search by meaning and by keyword.</h2></div><button type="button" class="ov__close" data-close aria-label="Close knowledge retrieval details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Formats</dt><dd>PDF, Word (DOCX), CSV and plain text. Text is extracted on your PC.</dd><dt>Index</dt><dd>Passages get a vector (pgvector, HNSW) and a PostgreSQL full-text entry.</dd><dt>Search</dt><dd>Both searches run and are merged by reciprocal rank fusion; weak matches below a relevance threshold are dropped.</dd><dt>Embeddings</dt><dd>nomic-embed-text, used only when it is already loaded, so search never forces a slow model swap. Without it, keyword search still answers.</dd><dt>Not yet</dt><dd>OCR for scanned documents and images, and a versioned document vault, are planned.</dd></dl></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#rag">RAG on the technology page</a><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="ov ov--drawer" id="ov-contact" aria-labelledby="ov-contact-t">
+    <div class="ov__panel">
+      <div class="ov__head"><div><p class="eyebrow">Contact Mode · Experimental</p><h2 id="ov-contact-t">Agents that talk to your contacts.</h2></div><button type="button" class="ov__close" data-close aria-label="Close Contact Mode details">&times;</button></div>
+      <div class="ov__body"><dl class="ov__kv"><dt>Status</dt><dd>Built and tested, not yet switched on for real contacts.</dd><dt>Tools</dt><dd>A separate small set: knowledge search, read and update the contact’s record, notes and tags, remember a fact, schedule a follow-up message, hand off to you.</dd><dt>Memory</dt><dd>Facts about that contact and summaries of that conversation, kept per contact and apart from your own memory.</dd><dt>Guardrails</dt><dd>Hands off to you on keywords or when unsure, an iteration limit, instructed never to invent prices or policies; individual tools can require approval.</dd><dt>Reply mode</dt><dd>Automatic replies when enabled. Copilot mode, where you approve each drafted reply, is planned.</dd></dl></div>
+      <div class="ov__foot"><a class="btn btn--solid" href="technology#modes">Owner and Contact modes</a><button type="button" class="btn btn--glass" data-close>Close</button></div>
+    </div>
+  </dialog>
 </body>
 </html>
